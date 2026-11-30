@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "name": "AL STUDIO COMMUNITY",
+    "tagline": "Build · Code · Create",
+    "version": "1.0.0",
+    "author": "AL STUDIO",
+    "contact": "admin AL STUDIO",
+    "website": "https://al-studio.community",
+    "payment": ["QRIS ALL PAY", "DANA"]
+  },
+  "services": {
+    "followers_tiktok": {
+      "label": "Followers TikTok",
+      "icon": "🎵",
+      "note": "Pastikan akun tidak privat",
+      "prices": [
+        { "qty": "100",  "label": "100 Followers",  "price": 5000  },
+        { "qty": "200",  "label": "200 Followers",  "price": 10000 },
+        { "qty": "300",  "label": "300 Followers",  "price": 12000 },
+        { "qty": "400",  "label": "400 Followers",  "price": 18000 },
+        { "qty": "500",  "label": "500 Followers",  "price": 20000 },
+        { "qty": "1000", "label": "1000 Followers", "price": 40000 }
+      ]
+    },
+    "like_tiktok": {
+      "label": "Like TikTok",
+      "icon": "❤️",
+      "note": "Target video, bukan foto",
+      "prices": [
+        { "qty": "100",  "label": "100 Like",  "price": 1000  },
+        { "qty": "200",  "label": "200 Like",  "price": 2000  },
+        { "qty": "300",  "label": "300 Like",  "price": 3000  },
+        { "qty": "400",  "label": "400 Like",  "price": 4000  },
+        { "qty": "500",  "label": "500 Like",  "price": 5000  },
+        { "qty": "1000", "label": "1000 Like", "price": 10000 }
+      ]
+    },
+    "viewers_tiktok": {
+      "label": "Viewers TikTok",
+      "icon": "👁️",
+      "note": "Target video, bukan foto",
+      "prices": [
+        { "qty": "1K",  "label": "1K Viewers",  "price": 1000  },
+        { "qty": "2K",  "label": "2K Viewers",  "price": 2000  },
+        { "qty": "3K",  "label": "3K Viewers",  "price": 3000  },
+        { "qty": "4K",  "label": "4K Viewers",  "price": 4000  },
+        { "qty": "5K",  "label": "5K Viewers",  "price": 5000  },
+        { "qty": "10K", "label": "10K Viewers", "price": 9000  },
+        { "qty": "20K", "label": "20K Viewers", "price": 15000 }
+      ]
+    },
+    "followers_ig": {
+      "label": "Followers Instagram",
+      "icon": "📸",
+      "note": "Akun tidak boleh privat",
+      "prices": [
+        { "qty": "100",  "label": "100 Followers",  "price": 3000  },
+        { "qty": "200",  "label": "200 Followers",  "price": 5000  },
+        { "qty": "300",  "label": "300 Followers",  "price": 12000 },
+        { "qty": "400",  "label": "400 Followers",  "price": 16000 },
+        { "qty": "500",  "label": "500 Followers",  "price": 20000 },
+        { "qty": "1000", "label": "1000 Followers", "price": 25000 }
+      ]
+    },
+    "like_ig": {
+      "label": "Like Instagram",
+      "icon": "💜",
+      "note": "Target video/reels",
+      "prices": [
+        { "qty": "100",  "label": "100 Like",  "price": 1000  },
+        { "qty": "200",  "label": "200 Like",  "price": 2000  },
+        { "qty": "300",  "label": "300 Like",  "price": 3000  },
+        { "qty": "400",  "label": "400 Like",  "price": 4000  },
+        { "qty": "500",  "label": "500 Like",  "price": 5000  },
+        { "qty": "1000", "label": "1000 Like", "price": 10000 }
+      ]
+    },
+    "viewers_ig": {
+      "label": "Viewers Instagram",
+      "icon": "🎬",
+      "note": "Target video/reels, bukan foto",
+      "prices": [
+        { "qty": "1K",  "label": "1K Viewers",  "price": 1000  },
+        { "qty": "2K",  "label": "2K Viewers",  "price": 2000  },
+        { "qty": "3K",  "label": "3K Viewers",  "price": 2000  },
+        { "qty": "4K",  "label": "4K Viewers",  "price": 4000  },
+        { "qty": "5K",  "label": "5K Viewers",  "price": 5000  },
+        { "qty": "10K", "label": "10K Viewers", "price": 9000  },
+        { "qty": "20K", "label": "20K Viewers", "price": 15000 }
+      ]
+    },
+    "pengikut_wa": {
+      "label": "Pengikut Saluran WhatsApp",
+      "icon": "💬",
+      "note": "Pastikan saluran tidak privat. Proses cepat.",
+      "prices": [
+        { "qty": "20",   "label": "20 Pengikut",   "price": 100  },
+        { "qty": "30",   "label": "30 Pengikut",   "price": 150  },
+        { "qty": "40",   "label": "40 Pengikut",   "price": 200  },
+        { "qty": "50",   "label": "50 Pengikut",   "price": 250  },
+        { "qty": "100",  "label": "100 Pengikut",  "price": 400  },
+        { "qty": "200",  "label": "200 Pengikut",  "price": 500  },
+        { "qty": "300",  "label": "300 Pengikut",  "price": 750  },
+        { "qty": "400",  "label": "400 Pengikut",  "price": 2000 },
+        { "qty": "500",  "label": "500 Pengikut",  "price": 3000 },
+        { "qty": "1000", "label": "1000 Pengikut", "price": 5000 }
+      ]
+    },
+    "bot_wa_group": {
+      "label": "Sewa Bot WA Group",
+      "icon": "🤖",
+      "note": "Anti-ban. Respon otomatis cepat.",
+      "prices": [
+        { "qty": "1 bulan", "label": "1 Bulan", "price": 15000 }
+      ]
+    }
+  },
+  "commands": [
+    { "name": ".cmd",              "desc": "Tampilkan semua command",                      "cat": "system"  },
+    { "name": ".spoof audio",      "desc": "Spoof audio/lagu ID ke akun atau group Roblox","cat": "roblox"  },
+    { "name": ".spoof id",         "desc": "Spoof asset ID massal ke akun/group",          "cat": "roblox"  },
+    { "name": ".upload rbxm",      "desc": "Upload file .rbxm → dapat Asset ID",           "cat": "roblox"  },
+    { "name": ".upload rbxl",      "desc": "Upload file .rbxl (Place) ke Roblox",          "cat": "roblox"  },
+    { "name": ".upload decal",     "desc": "Upload decal/gambar → Asset ID",               "cat": "roblox"  },
+    { "name": ".upload animasi",   "desc": "Upload file animasi .rbxm ke Roblox",          "cat": "roblox"  },
+    { "name": ".suntik tiktok",    "desc": "Order suntik followers/like/viewers TikTok",   "cat": "sosmed"  },
+    { "name": ".suntik ig",        "desc": "Order suntik followers/like/viewers Instagram","cat": "sosmed"  },
+    { "name": ".suntik saluran wa","desc": "Order suntik pengikut saluran WhatsApp",       "cat": "sosmed"  },
+    { "name": ".sewa bot wa",      "desc": "Info & order sewa bot WA group (Rp15k/bln)",  "cat": "wa"      },
+    { "name": ".harga",            "desc": "Lihat semua daftar harga layanan",             "cat": "info"    },
+    { "name": ".payment",          "desc": "Info metode pembayaran",                       "cat": "info"    },
+    { "name": ".help",             "desc": "Bantuan dan dokumentasi",                      "cat": "info"    }
+  ],
+  "roblox": {
+    "api_base": "https://apis.roblox.com",
+    "endpoints": {
+      "upload_audio":  "/assets/v1/assets",
+      "upload_decal":  "/assets/v1/assets",
+      "upload_place":  "/universes/v1/{universeId}/places/{placeId}/versions",
+      "get_asset":     "/assets/v1/assets/{assetId}",
+      "patch_asset":   "/assets/v1/assets/{assetId}"
+    },
+    "owner_types": ["User", "Group"],
+    "note": "Semua request butuh x-api-key header. Dapatkan API Key di creator.roblox.com > Credentials."
+  }
+}
