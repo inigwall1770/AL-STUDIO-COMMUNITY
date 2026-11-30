@@ -3,2043 +3,1639 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AL STUDIO COMMUNITY</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>AL STUDIO — Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #030810;
-  --bg2: #05101f;
-  --panel: #071525;
-  --panel2: #0a1c35;
-  --blue: #00aaff;
-  --blue2: #0077cc;
-  --blue3: #00d4ff;
-  --cyan: #00ffee;
-  --gold: #ffd700;
-  --white: #e8f4ff;
-  --muted: #4a7aaa;
-  --border: rgba(0,170,255,0.2);
-  --glow: 0 0 20px rgba(0,170,255,0.6);
-  --glow2: 0 0 60px rgba(0,170,255,0.3);
-  --radius: 12px;
-  --font-title: 'Orbitron', monospace;
-  --font-body: 'Rajdhani', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --bg: #050a1a;
+  --bg2: #0a1428;
+  --bg3: #0d1f3c;
+  --accent: #00c3ff;
+  --accent2: #0057ff;
+  --accent3: #7b2fff;
+  --neon: #00ffe0;
+  --danger: #ff3860;
+  --success: #00e676;
+  --gold: #ffd600;
+  --text: #e8f4ff;
+  --muted: #6a8baa;
+  --card: rgba(10,20,45,0.85);
+  --border: rgba(0,195,255,0.18);
+  --glow: 0 0 24px rgba(0,195,255,0.35);
 }
+@media (prefers-color-scheme: dark) { :root { --bg: #050a1a; } }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+html { scroll-behavior: smooth; }
 body {
+  font-family: 'Exo 2', sans-serif;
   background: var(--bg);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
 }
-
-/* ============ GRID BG ============ */
 body::before {
   content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0,170,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,170,255,0.04) 1px, transparent 1px);
-  background-size: 50px 50px;
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,87,255,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 80% 70%, rgba(123,47,255,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(0,195,255,0.06) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* ============ NAVBAR ============ */
+/* ── NAV ── */
 nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 64px;
-  background: rgba(3,8,16,0.95);
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,10,26,0.92);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-  display: flex;
-  align-items: center;
+  display: flex; align-items: center; justify-content: space-between;
   padding: 0 24px;
-  gap: 16px;
-  z-index: 1000;
+  height: 60px;
+  box-shadow: 0 2px 32px rgba(0,195,255,0.08);
 }
-
-.nav-logo {
-  font-family: var(--font-title);
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--blue);
-  text-shadow: var(--glow);
-  letter-spacing: 2px;
-  flex-shrink: 0;
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 900; font-size: 1.1rem; letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent);
 }
-.nav-logo span { color: var(--gold); }
-
-.nav-spacer { flex: 1; }
-
-.nav-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
+.nav-brand span { color: var(--text); }
+.nav-tabs {
+  display: flex; gap: 4px;
 }
-.status-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: #00ff88;
-  box-shadow: 0 0 8px #00ff88;
-  animation: pulse-dot 2s infinite;
-}
-@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-.nav-login-btn {
-  background: linear-gradient(135deg, var(--blue2), var(--blue));
-  color: #fff;
-  border: none;
-  padding: 8px 20px;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  letter-spacing: 1px;
-  box-shadow: var(--glow);
-  transition: all 0.3s;
-}
-.nav-login-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 30px rgba(0,170,255,0.8);
-}
-
-.nav-user {
-  display: none;
-  align-items: center;
-  gap: 10px;
-}
-.nav-user-name {
-  font-family: var(--font-title);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold);
-  text-shadow: 0 0 10px var(--gold);
-}
-.nav-logout-btn {
-  background: rgba(255,50,50,0.15);
-  color: #ff6666;
-  border: 1px solid rgba(255,50,50,0.3);
-  padding: 5px 14px;
+.nav-tab {
+  background: none; border: none;
+  color: var(--muted); font-family: inherit; font-size: 0.82rem;
+  font-weight: 600; letter-spacing: 1px;
+  padding: 8px 14px; cursor: pointer;
   border-radius: 6px;
-  font-size: 12px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
+  transition: color .2s, background .2s;
 }
-.nav-logout-btn:hover { background: rgba(255,50,50,0.3); }
-
-/* ============ MAIN WRAPPER ============ */
-main { position: relative; z-index: 1; }
-
-/* ============ LANDING PAGE ============ */
-#page-landing {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 100px 24px 60px;
-  text-align: center;
-  position: relative;
+.nav-tab.active, .nav-tab:hover {
+  color: var(--accent); background: rgba(0,195,255,0.08);
 }
-
-/* Glow orb background */
-#page-landing::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0,170,255,0.08) 0%, transparent 70%);
-  pointer-events: none;
-  animation: orb-pulse 4s ease-in-out infinite;
-}
-@keyframes orb-pulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.2)} }
-
-.landing-logo-wrap {
-  position: relative;
-  margin-bottom: 32px;
-  animation: logo-float 3s ease-in-out infinite;
-}
-@keyframes logo-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-
-.landing-logo-img {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  border: 3px solid rgba(0,170,255,0.4);
-  box-shadow: 0 0 40px rgba(0,170,255,0.5), 0 0 80px rgba(0,170,255,0.2);
-  object-fit: cover;
-  display: none;
-}
-
-.landing-logo-fallback {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 3px solid var(--blue);
-  box-shadow: 0 0 40px rgba(0,170,255,0.6), 0 0 80px rgba(0,170,255,0.2);
-  background: var(--panel);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 60px;
-  margin: 0 auto;
-}
-
-.landing-crown {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 28px;
-  filter: drop-shadow(0 0 10px var(--gold));
-  animation: crown-bounce 2s ease-in-out infinite;
-}
-@keyframes crown-bounce { 0%,100%{transform:translateX(-50%) rotate(-5deg)} 50%{transform:translateX(-50%) rotate(5deg)} }
-
-.welcome-text {
-  font-family: var(--font-title);
-  font-size: clamp(11px, 2vw, 14px);
-  letter-spacing: 4px;
-  color: var(--blue);
-  text-shadow: var(--glow);
-  margin-bottom: 8px;
-  animation: fadeInUp 0.8s ease both;
-}
-
-.landing-title {
-  font-family: var(--font-title);
-  font-size: clamp(32px, 8vw, 72px);
-  font-weight: 900;
-  line-height: 1;
-  margin-bottom: 8px;
-  animation: fadeInUp 0.8s ease 0.1s both;
-}
-.landing-title .al { color: var(--white); text-shadow: 0 0 40px rgba(255,255,255,0.3); }
-.landing-title .studio {
-  color: var(--blue3);
-  text-shadow: 0 0 30px rgba(0,212,255,0.8), 0 0 60px rgba(0,212,255,0.4);
-  display: block;
-}
-
-.landing-tagline {
-  font-size: clamp(14px, 3vw, 18px);
-  color: rgba(255,255,255,0.6);
-  margin-bottom: 4px;
-  font-style: italic;
-  animation: fadeInUp 0.8s ease 0.2s both;
-}
-
-.landing-sub {
-  font-family: var(--font-title);
-  font-size: clamp(9px, 1.5vw, 11px);
-  letter-spacing: 3px;
-  color: var(--gold);
-  text-shadow: 0 0 10px var(--gold);
-  margin-bottom: 48px;
-  animation: fadeInUp 0.8s ease 0.3s both;
-}
-
-/* About section */
-.landing-about {
-  max-width: 760px;
-  background: rgba(7,21,37,0.8);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 36px 40px;
-  margin-bottom: 48px;
-  animation: fadeInUp 0.8s ease 0.4s both;
-  backdrop-filter: blur(10px);
-  position: relative;
-  z-index: 1;
-}
-.about-title {
-  font-family: var(--font-title);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--blue);
-  letter-spacing: 3px;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-}
-.about-desc {
-  font-size: 15px;
-  color: rgba(232,244,255,0.8);
-  line-height: 1.8;
-  margin-bottom: 24px;
-}
-.about-features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-}
-.about-feat {
-  background: rgba(0,170,255,0.06);
-  border: 1px solid rgba(0,170,255,0.15);
-  border-radius: 10px;
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--white);
-  transition: all 0.3s;
-}
-.about-feat:hover {
-  border-color: var(--blue);
-  background: rgba(0,170,255,0.12);
-  box-shadow: 0 0 15px rgba(0,170,255,0.2);
-}
-.about-feat-icon { font-size: 20px; flex-shrink: 0; }
-
-/* Stats bar */
-.landing-stats {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 48px;
-  animation: fadeInUp 0.8s ease 0.5s both;
-  position: relative; z-index: 1;
-}
-.stat-box {
-  background: rgba(7,21,37,0.8);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 32px;
-  text-align: center;
-  backdrop-filter: blur(10px);
-}
-.stat-num {
-  font-family: var(--font-title);
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--blue3);
-  text-shadow: var(--glow);
-  display: block;
-}
-.stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
-
-/* CTA */
-.landing-cta-wrap {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
-  animation: fadeInUp 0.8s ease 0.6s both;
-  position: relative; z-index: 1;
-}
-.cta-primary {
-  background: linear-gradient(135deg, #0066cc, #00aaff);
-  color: #fff;
-  border: none;
-  padding: 16px 40px;
-  border-radius: 10px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  box-shadow: 0 0 30px rgba(0,170,255,0.5);
-  transition: all 0.3s;
-  animation: cta-pulse 3s ease-in-out infinite;
-}
-.cta-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 50px rgba(0,170,255,0.8);
-}
-@keyframes cta-pulse {
-  0%,100%{box-shadow: 0 0 30px rgba(0,170,255,0.5)}
-  50%{box-shadow: 0 0 50px rgba(0,170,255,0.9), 0 0 80px rgba(0,170,255,0.4)}
-}
-.cta-secondary {
-  background: rgba(0,170,255,0.08);
-  color: var(--blue);
-  border: 1px solid var(--blue);
-  padding: 16px 32px;
-  border-radius: 10px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.cta-secondary:hover {
-  background: rgba(0,170,255,0.15);
-  box-shadow: var(--glow);
-}
-
-/* Scroll indicator */
-.scroll-hint {
-  margin-top: 60px;
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  animation: fadeInUp 0.8s ease 0.8s both;
-  position: relative; z-index: 1;
-}
-.scroll-arrow {
-  font-size: 20px;
-  display: block;
-  animation: bounce-arrow 1.5s ease-in-out infinite;
-}
-@keyframes bounce-arrow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
-
-/* Floating particles */
-.particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--blue);
-  opacity: 0;
-  animation: particle-float linear infinite;
-}
-@keyframes particle-float {
-  0% { transform: translateY(100vh) scale(0); opacity: 0; }
-  10% { opacity: 0.5; }
-  90% { opacity: 0.3; }
-  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
-}
-
-@keyframes fadeInUp {
-  from { opacity:0; transform:translateY(30px); }
-  to   { opacity:1; transform:translateY(0); }
-}
-
-/* ============ LOCKED OVERLAY ============ */
-#page-locked {
-  display: none;
-  position: fixed; inset: 0; z-index: 500;
-  background: rgba(3,8,16,0.85);
-  backdrop-filter: blur(8px);
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 16px;
-  text-align: center;
-  padding: 24px;
-}
-.locked-icon { font-size: 60px; margin-bottom: 8px; }
-.locked-title {
-  font-family: var(--font-title);
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--blue);
-  text-shadow: var(--glow);
-}
-.locked-desc { font-size: 14px; color: var(--muted); max-width: 320px; }
-.locked-btn {
-  background: linear-gradient(135deg, var(--blue2), var(--blue));
-  color: #fff;
-  border: none;
-  padding: 14px 36px;
-  border-radius: 10px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  box-shadow: var(--glow);
-  margin-top: 8px;
-  transition: all 0.3s;
-}
-.locked-btn:hover { box-shadow: 0 0 40px rgba(0,170,255,0.8); transform:scale(1.05); }
-
-/* ============ DASHBOARD ============ */
-#page-dashboard { display: none; position: relative; z-index: 1; }
-
-.dash-nav {
-  position: fixed;
-  top: 64px; left: 0; right: 0;
-  background: rgba(3,8,16,0.95);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(16px);
-  display: flex;
-  gap: 4px;
-  padding: 8px 24px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  z-index: 999;
-}
-.dash-nav::-webkit-scrollbar { display: none; }
-
-.dash-tab {
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
-  color: var(--muted);
-  border: 1px solid transparent;
-  white-space: nowrap;
-  transition: all 0.3s;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.dash-tab:hover { color: var(--white); background: rgba(0,170,255,0.08); }
-.dash-tab.active {
-  background: rgba(0,170,255,0.15);
-  border-color: rgba(0,170,255,0.4);
-  color: var(--blue3);
-  box-shadow: 0 0 10px rgba(0,170,255,0.2);
-}
-
-.dash-content {
-  padding: 148px 24px 60px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-/* Welcome banner inside dashboard */
-.dash-welcome {
-  background: linear-gradient(135deg, rgba(0,100,200,0.2), rgba(0,170,255,0.1));
-  border: 1px solid rgba(0,170,255,0.3);
-  border-radius: 16px;
-  padding: 24px 28px;
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  box-shadow: 0 0 30px rgba(0,170,255,0.1);
-}
-.dash-welcome-icon { font-size: 40px; flex-shrink: 0; }
-.dash-welcome-text h2 {
-  font-family: var(--font-title);
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--blue3);
-  text-shadow: var(--glow);
-  margin-bottom: 4px;
-}
-.dash-welcome-text p { font-size: 13px; color: rgba(232,244,255,0.7); }
 .owner-badge {
-  margin-left: auto;
-  background: linear-gradient(135deg, #b8860b, #ffd700);
-  color: #000;
-  font-family: var(--font-title);
-  font-size: 10px;
-  font-weight: 900;
-  padding: 6px 14px;
-  border-radius: 20px;
-  letter-spacing: 1px;
-  flex-shrink: 0;
-  display: none;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--gold), #ff9800);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  display: flex; align-items: center; gap: 5px;
 }
 
-/* Quick tool cards */
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.tool-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px 20px;
-  cursor: pointer;
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-.tool-card:hover {
-  border-color: var(--blue);
-  box-shadow: 0 0 20px rgba(0,170,255,0.2);
-  transform: translateY(-3px);
-}
-.tool-card-icon {
-  width: 48px; height: 48px;
-  border-radius: 12px;
-  background: rgba(0,170,255,0.1);
-  border: 1px solid rgba(0,170,255,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-}
-.tool-card-name {
-  font-family: var(--font-title);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--blue3);
-  letter-spacing: 1px;
-}
-.tool-card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+/* ── PAGES ── */
+.page { display: none; padding: 32px 20px; max-width: 920px; margin: 0 auto; position: relative; z-index: 1; }
+.page.active { display: block; }
 
-/* Section styles */
-.section { display: none; }
-.section.active { display: block; }
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
-}
-.section-title {
-  font-family: var(--font-title);
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--white);
-  letter-spacing: 2px;
-}
-.section-title span { color: var(--blue3); }
-
-/* ============ SPOOF SECTION ============ */
-.spoof-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-}
-.spoof-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-}
-.spoof-card-title {
-  font-family: var(--font-title);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--blue);
-  letter-spacing: 2px;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.form-group { margin-bottom: 14px; }
-.form-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; display: block; margin-bottom: 6px; }
-.form-input, .form-select {
-  width: 100%;
-  background: rgba(0,170,255,0.06);
-  border: 1px solid rgba(0,170,255,0.2);
-  border-radius: 8px;
-  padding: 10px 14px;
-  color: var(--white);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  outline: none;
-  transition: all 0.3s;
-}
-.form-input:focus, .form-select:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 10px rgba(0,170,255,0.2);
-}
-.form-select option { background: var(--panel); }
-
-.btn {
-  width: 100%;
-  background: linear-gradient(135deg, var(--blue2), var(--blue));
-  color: #fff;
-  border: none;
-  padding: 12px;
-  border-radius: 8px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: var(--glow);
-}
-.btn:hover { box-shadow: 0 0 25px rgba(0,170,255,0.7); transform:translateY(-1px); }
-.btn:active { transform:translateY(0); }
-.btn-secondary {
-  background: rgba(0,170,255,0.08);
-  color: var(--blue);
-  border: 1px solid rgba(0,170,255,0.3);
-  box-shadow: none;
-}
-.btn-secondary:hover { background:rgba(0,170,255,0.15); box-shadow: var(--glow); }
-.btn-danger { background: linear-gradient(135deg, #880000, #cc0000); }
-.btn-danger:hover { box-shadow: 0 0 25px rgba(200,0,0,0.7); }
-.btn-sm { width:auto; padding: 8px 16px; font-size: 10px; }
-
-.output-box {
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(0,170,255,0.15);
-  border-radius: 8px;
-  padding: 14px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--cyan);
-  min-height: 60px;
-  margin-top: 12px;
-  word-break: break-all;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
-
-/* ============ SEWA BOT ============ */
-.sewa-info-box {
-  background: linear-gradient(135deg, rgba(0,100,200,0.15), rgba(0,170,255,0.08));
-  border: 1px solid rgba(0,170,255,0.3);
-  border-radius: 14px;
-  padding: 24px;
-  margin-bottom: 20px;
-}
-.sewa-price-big {
-  font-family: var(--font-title);
-  font-size: 36px;
-  font-weight: 900;
-  color: var(--gold);
-  text-shadow: 0 0 20px var(--gold);
-  margin: 8px 0;
-}
-.sewa-features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 16px;
-}
-.sewa-feat {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: rgba(232,244,255,0.8);
-}
-.sewa-feat::before { content:'✓'; color: #00ff88; font-weight: 700; flex-shrink: 0; }
-
-.payment-box {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
+/* ── HERO ── */
+.hero {
   text-align: center;
-  margin-bottom: 16px;
+  padding: 48px 0 32px;
 }
-.payment-title {
-  font-family: var(--font-title);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--blue);
-  letter-spacing: 2px;
-  margin-bottom: 16px;
+.hero-logo {
+  font-size: 2.8rem; font-weight: 900; letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
 }
-.qris-container {
-  background: #fff;
-  border-radius: 12px;
-  padding: 16px;
-  display: inline-block;
-  margin-bottom: 12px;
+.hero-sub {
+  font-size: 0.85rem; color: var(--muted); letter-spacing: 3px;
+  margin-top: 6px; font-weight: 600;
 }
-.qris-placeholder {
-  width: 180px;
-  height: 180px;
-  background: #fff;
-  border: 2px solid #333;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12px;
-  color: #333;
-  font-weight: 700;
-}
-.qris-id {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 8px;
-  word-break: break-all;
-}
-.dana-box {
-  background: linear-gradient(135deg, rgba(0,120,255,0.1), rgba(0,180,255,0.1));
-  border: 1px solid rgba(0,120,255,0.3);
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-.dana-number {
-  font-family: var(--font-title);
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--blue3);
-  text-shadow: var(--glow);
-  letter-spacing: 2px;
-}
-
-/* ============ SUNTIK / BOOST ============ */
-.price-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-.price-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: all 0.3s;
-}
-.price-card:hover { border-color: var(--blue); box-shadow: 0 0 20px rgba(0,170,255,0.15); }
-.price-card-header {
-  background: rgba(0,170,255,0.08);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.price-icon { font-size: 22px; }
-.price-service { font-family: var(--font-title); font-size: 11px; font-weight: 700; color: var(--white); letter-spacing: 1px; }
-.price-items { padding: 14px 18px; }
-.price-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(0,170,255,0.08); }
-.price-row:last-child { border: none; }
-.price-qty { font-size: 13px; color: rgba(232,244,255,0.8); }
-.price-val { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--gold); }
-.price-footer { padding: 8px 18px 14px; font-size: 11px; color: var(--muted); font-style: italic; }
-
-/* ============ AI CHAT ============ */
-.chat-wrap {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 200px);
-  min-height: 500px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.chat-header {
-  background: rgba(0,170,255,0.08);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.chat-ai-avatar {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue2), var(--blue3));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  box-shadow: var(--glow);
-}
-.chat-ai-name { font-family: var(--font-title); font-size: 12px; font-weight: 700; color: var(--blue3); }
-.chat-ai-status { font-size: 11px; color: #00ff88; }
-.chat-msgs {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-.msg { display: flex; gap: 10px; align-items: flex-start; max-width: 85%; }
-.msg.user { flex-direction: row-reverse; align-self: flex-end; }
-.msg-avatar {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  flex-shrink: 0;
-}
-.msg-bubble {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 14px;
+.hero-desc {
+  margin-top: 16px; font-size: 0.95rem; color: var(--text);
+  opacity: 0.75; max-width: 480px; margin-left: auto; margin-right: auto;
   line-height: 1.6;
 }
-.msg.user .msg-bubble {
-  background: rgba(0,100,200,0.2);
-  border-color: rgba(0,170,255,0.3);
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+  animation: pulse 1.5s infinite;
+  vertical-align: middle; margin-right: 4px;
 }
-.chat-input-wrap {
-  border-top: 1px solid var(--border);
-  padding: 16px;
-  display: flex;
-  gap: 10px;
-  align-items: flex-end;
-}
-.chat-input {
-  flex: 1;
-  background: rgba(0,170,255,0.06);
-  border: 1px solid rgba(0,170,255,0.2);
-  border-radius: 10px;
-  padding: 12px 16px;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 14px;
-  outline: none;
-  resize: none;
-  max-height: 120px;
-  overflow-y: auto;
-  transition: border-color 0.3s;
-}
-.chat-input:focus { border-color: var(--blue); }
-.chat-send-btn {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--blue2), var(--blue));
-  border: none;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.3s;
-  box-shadow: var(--glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.chat-send-btn:hover { box-shadow: 0 0 25px rgba(0,170,255,0.7); }
-.chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.typing-dots { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
-.typing-dots span {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--blue);
-  animation: typing 1.4s ease-in-out infinite;
-}
-.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes typing { 0%,60%,100%{opacity:0.3;transform:scale(0.8)} 30%{opacity:1;transform:scale(1)} }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(0.8)} }
 
-/* API key input */
-.api-setup {
-  background: rgba(255,165,0,0.08);
-  border: 1px solid rgba(255,165,0,0.3);
-  border-radius: 10px;
-  padding: 14px 18px;
-  margin-bottom: 12px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.api-setup input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: var(--white);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  outline: none;
-}
-.api-setup button {
-  background: rgba(255,165,0,0.2);
-  border: 1px solid rgba(255,165,0,0.5);
-  color: #ffa500;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 11px;
-  cursor: pointer;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* ============ OWNER PANEL ============ */
-.owner-only { display: none; }
-.owner-panel-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-@media(max-width:600px){ .owner-panel-grid{grid-template-columns:1fr} }
-.owner-card {
-  background: var(--panel);
+/* ── CARDS ── */
+.card {
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(12px);
 }
-.owner-card-title {
-  font-family: var(--font-title);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 2px;
-  margin-bottom: 16px;
-  text-shadow: 0 0 10px var(--gold);
+.card-title {
+  font-size: 0.72rem; letter-spacing: 2px; font-weight: 700;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
 }
-.owner-stat {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(0,170,255,0.08);
-  font-size: 13px;
+.card-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
 }
-.owner-stat:last-child { border: none; }
-.owner-stat-label { color: var(--muted); }
-.owner-stat-val { color: var(--blue3); font-weight: 700; }
 
-/* ============ LOGIN MODAL ============ */
-.modal-bg {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(16px);
-  z-index: 2000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+/* ── PACKAGES GRID ── */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.modal-bg.show { display: flex; }
-
-.modal {
-  background: var(--panel);
-  border: 1px solid rgba(0,170,255,0.4);
-  border-radius: 20px;
-  padding: 36px 32px;
-  width: 100%;
-  max-width: 400px;
+.pkg-card {
+  background: rgba(0,195,255,0.04);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 12px;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, transform .15s;
+  text-align: center;
   position: relative;
-  box-shadow: 0 0 60px rgba(0,170,255,0.2), 0 0 120px rgba(0,170,255,0.1);
-  animation: modal-in 0.3s ease;
+  overflow: hidden;
 }
-@keyframes modal-in { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+.pkg-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0; transition: opacity .2s;
+}
+.pkg-card:hover, .pkg-card.selected {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+.pkg-card:hover::before, .pkg-card.selected::before { opacity: 1; }
+.pkg-card.selected { background: rgba(0,195,255,0.10); }
+.pkg-name { font-weight: 700; font-size: 0.95rem; color: var(--accent); }
+.pkg-amount { font-size: 1.5rem; font-weight: 900; margin: 6px 0; color: var(--text); }
+.pkg-price {
+  font-size: 0.82rem; color: var(--muted);
+  font-family: 'Share Tech Mono', monospace;
+}
+.pkg-price s { opacity: 0.5; }
+.pkg-badge {
+  display: inline-block; margin-top: 6px;
+  font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  color: #fff; letter-spacing: 1px;
+}
+.pkg-popular {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 0.6rem; font-weight: 700;
+  background: var(--gold); color: #000;
+  padding: 2px 7px; border-radius: 20px; letter-spacing: 0.5px;
+}
 
-.modal-logo {
-  text-align: center;
-  margin-bottom: 24px;
+/* ── INPUT ── */
+.input-row { margin-bottom: 14px; }
+.input-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 6px;
 }
-.modal-logo-title {
-  font-family: var(--font-title);
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--blue3);
-  text-shadow: var(--glow);
-  letter-spacing: 3px;
+input[type=text], input[type=number], select, textarea {
+  width: 100%; background: rgba(0,195,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--text); font-family: inherit; font-size: 0.9rem;
+  outline: none; transition: border-color .2s, box-shadow .2s;
 }
-.modal-logo-sub {
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  margin-top: 4px;
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0,195,255,0.12);
 }
-.modal-title {
-  font-family: var(--font-title);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--white);
-  letter-spacing: 2px;
-  margin-bottom: 24px;
-  text-align: center;
-}
-.modal-close {
-  position: absolute;
-  top: 16px; right: 16px;
-  background: rgba(0,170,255,0.1);
-  border: 1px solid rgba(0,170,255,0.2);
-  color: var(--muted);
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-}
-.modal-close:hover { color: var(--white); border-color: var(--blue); }
+select option { background: var(--bg2); }
 
-.modal-input-group { margin-bottom: 16px; }
-.modal-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; display: block; margin-bottom: 6px; }
-.modal-input {
-  width: 100%;
-  background: rgba(0,170,255,0.06);
-  border: 1px solid rgba(0,170,255,0.2);
-  border-radius: 10px;
-  padding: 12px 16px;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 14px;
-  outline: none;
-  transition: all 0.3s;
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: 8px;
+  font-family: inherit; font-size: 0.88rem; font-weight: 700;
+  padding: 11px 22px; cursor: pointer;
+  transition: transform .15s, box-shadow .2s, opacity .2s;
+  letter-spacing: 0.5px;
 }
-.modal-input:focus { border-color: var(--blue); box-shadow: 0 0 10px rgba(0,170,255,0.2); }
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: #fff; box-shadow: 0 4px 18px rgba(0,87,255,0.35);
+}
+.btn-primary:hover { box-shadow: 0 4px 28px rgba(0,195,255,0.5); }
+.btn-secondary {
+  background: rgba(0,195,255,0.08); color: var(--accent);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: rgba(0,195,255,0.15); }
+.btn-danger { background: linear-gradient(135deg, #c0001a, var(--danger)); color: #fff; }
+.btn-gold { background: linear-gradient(135deg, #b8860b, var(--gold)); color: #000; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 7px 14px; font-size: 0.78rem; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.modal-btn {
-  width: 100%;
-  background: linear-gradient(135deg, #0066cc, #00aaff);
+/* ── STEP INDICATOR ── */
+.steps {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 28px;
+}
+.step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.75rem; font-weight: 700; color: var(--muted);
+  letter-spacing: 1px;
+}
+.step.active { color: var(--accent); }
+.step.done { color: var(--success); }
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  font-size: 0.75rem; font-weight: 900;
+}
+.step.active .step-num { border-color: var(--accent); background: rgba(0,195,255,0.12); color: var(--accent); }
+.step.done .step-num { border-color: var(--success); background: rgba(0,230,118,0.12); color: var(--success); }
+.step-line { flex: 1; height: 1px; background: var(--border); min-width: 20px; }
+
+/* ── PAYMENT METHOD ── */
+.pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pay-method {
+  border: 1.5px solid var(--border); border-radius: 10px; padding: 16px;
+  cursor: pointer; transition: border-color .2s, box-shadow .2s;
+  text-align: center; background: rgba(0,195,255,0.03);
+}
+.pay-method:hover, .pay-method.selected {
+  border-color: var(--accent); box-shadow: var(--glow);
+}
+.pay-method.selected { background: rgba(0,195,255,0.08); }
+.pay-method-icon { font-size: 2rem; margin-bottom: 6px; }
+.pay-method-name { font-weight: 700; font-size: 0.88rem; }
+.pay-method-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+/* ── QRIS IMAGE ── */
+.qris-box {
+  background: #fff; border-radius: 14px;
+  padding: 20px; text-align: center;
+  max-width: 320px; margin: 0 auto;
+  box-shadow: 0 8px 40px rgba(0,195,255,0.2);
+}
+.qris-box img {
+  width: 100%; border-radius: 8px;
+  display: block;
+}
+.qris-label {
+  margin-top: 10px; font-size: 0.75rem; color: #333;
+  font-weight: 700; letter-spacing: 1px;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap { background: rgba(0,195,255,0.08); border-radius: 20px; height: 8px; overflow: hidden; }
+.progress-bar {
+  height: 100%; border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent), var(--neon));
+  transition: width .4s ease;
+  box-shadow: 0 0 10px var(--accent);
+}
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.72rem; color: var(--muted); margin-top: 6px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── STATUS BOX ── */
+.status-box {
+  border-radius: 10px; padding: 14px 16px;
+  font-size: 0.85rem; display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 14px; border: 1px solid;
+}
+.status-box.info { border-color: rgba(0,195,255,0.3); background: rgba(0,195,255,0.06); color: var(--accent); }
+.status-box.success { border-color: rgba(0,230,118,0.3); background: rgba(0,230,118,0.06); color: var(--success); }
+.status-box.warn { border-color: rgba(255,214,0,0.3); background: rgba(255,214,0,0.06); color: var(--gold); }
+.status-box.error { border-color: rgba(255,56,96,0.3); background: rgba(255,56,96,0.06); color: var(--danger); }
+
+/* ── BOT LOG ── */
+.bot-log {
+  background: #000d1a; border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem; color: var(--neon);
+  height: 160px; overflow-y: auto;
+  line-height: 1.6;
+}
+.bot-log .log-line { margin-bottom: 2px; }
+.bot-log .log-time { color: var(--muted); margin-right: 8px; }
+.bot-log .log-ok { color: var(--success); }
+.bot-log .log-err { color: var(--danger); }
+.bot-log .log-info { color: var(--accent); }
+
+/* ── AI CHAT ── */
+.chat-box {
+  height: 300px; overflow-y: auto;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.chat-msg {
+  max-width: 80%; padding: 10px 14px;
+  border-radius: 12px; font-size: 0.85rem; line-height: 1.5;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
   color: #fff;
-  border: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  box-shadow: var(--glow);
-  transition: all 0.3s;
-  margin-top: 8px;
+  border-bottom-right-radius: 4px;
 }
-.modal-btn:hover { box-shadow: 0 0 30px rgba(0,170,255,0.7); transform:translateY(-2px); }
-.modal-err { font-size: 12px; color: #ff6666; text-align: center; margin-top: 10px; min-height: 18px; }
+.chat-msg.ai {
+  align-self: flex-start;
+  background: rgba(0,195,255,0.08);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.chat-input-row {
+  display: flex; gap: 10px; padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+.chat-input-row input { flex: 1; }
 
-/* ============ TOAST ============ */
-.toast {
-  position: fixed;
-  bottom: 24px; left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: rgba(10,25,50,0.95);
-  border: 1px solid var(--blue);
-  border-radius: 10px;
-  padding: 12px 24px;
-  font-size: 13px;
-  color: var(--white);
-  z-index: 9999;
-  opacity: 0;
-  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
-  box-shadow: var(--glow);
-  pointer-events: none;
-  backdrop-filter: blur(10px);
+/* ── STAT GRID ── */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 12px; text-align: center;
 }
-.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-.toast.ok { border-color: #00ff88; color: #00ff88; }
-.toast.err { border-color: #ff4444; color: #ff4444; }
+.stat-num { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+.stat-label { font-size: 0.7rem; color: var(--muted); margin-top: 2px; letter-spacing: 1px; }
 
-/* ============ RESPONSIVE ============ */
-@media(max-width:600px){
-  .landing-about { padding: 24px 20px; }
-  .about-features { grid-template-columns: 1fr; }
-  .dash-content { padding: 148px 14px 60px; }
-  .spoof-grid, .price-grid { grid-template-columns: 1fr; }
-  .sewa-features { grid-template-columns: 1fr; }
-  nav { padding: 0 14px; }
-  .landing-stats { gap: 12px; }
-  .stat-box { padding: 14px 20px; }
+/* ── OWNER PANEL ── */
+.owner-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
 }
+.owner-toggle:last-child { border-bottom: none; }
+.toggle-info { }
+.toggle-title { font-weight: 600; font-size: 0.88rem; }
+.toggle-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.switch {
+  position: relative; display: inline-block; width: 44px; height: 24px;
+  flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: rgba(255,255,255,0.1); border-radius: 24px;
+  transition: background .2s;
+}
+.slider::before {
+  content: ''; position: absolute;
+  height: 18px; width: 18px; left: 3px; bottom: 3px;
+  background: white; border-radius: 50%;
+  transition: transform .2s;
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+
+/* ── INJECT HISTORY ── */
+.hist-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid rgba(0,195,255,0.07);
+  font-size: 0.82rem;
+}
+.hist-row:last-child { border-bottom: none; }
+.hist-name { font-weight: 600; }
+.hist-info { color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; }
+.hist-status { font-weight: 700; }
+.hist-status.ok { color: var(--success); }
+.hist-status.pending { color: var(--gold); }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 0.65rem; letter-spacing: 3px; font-weight: 700;
+  color: var(--muted); text-transform: uppercase; margin-bottom: 10px;
+}
+
+/* ── LOADER ── */
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 2px solid rgba(0,195,255,0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── COUNTDOWN ── */
+.countdown-display {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.4rem; font-weight: 700;
+  color: var(--accent); text-align: center;
+  text-shadow: 0 0 20px var(--accent);
+  letter-spacing: 4px;
+}
+
+/* ── BOTS INJECT VISUAL ── */
+.bots-visual {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 12px;
+}
+.bot-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--muted); opacity: 0.3;
+  transition: background .3s, opacity .3s, box-shadow .3s;
+}
+.bot-dot.alive {
+  background: var(--success);
+  opacity: 1;
+  box-shadow: 0 0 6px var(--success);
+}
+
+/* ── GRID 2 ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .pay-methods { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .pkg-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-tabs .nav-tab { padding: 7px 10px; font-size: 0.72rem; }
+  .hero-logo { font-size: 2rem; }
+}
+
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+.text-center { text-align: center; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.gap-10 { display: flex; gap: 10px; }
 </style>
 </head>
 <body>
 
-<!-- Particles -->
-<div class="particles" id="particles"></div>
-
-<!-- NAVBAR -->
+<!-- NAV -->
 <nav>
-  <div class="nav-logo">AL&nbsp;<span>STUDIO</span></div>
-  <div class="nav-status">
-    <div class="status-dot"></div>
-    <span>ONLINE</span>
+  <div class="nav-brand">AL<span>STUDIO</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goPage('inject')">💉 Suntik</button>
+    <button class="nav-tab" onclick="goPage('sewa')">🤖 Sewa</button>
+    <button class="nav-tab" onclick="goPage('ai')">🧠 AI</button>
+    <button class="nav-tab" onclick="goPage('owner')">👑 Owner</button>
   </div>
-  <div class="nav-spacer"></div>
-  <div class="nav-user" id="nav-user">
-    <span class="nav-user-name" id="nav-username">AL STUDIO</span>
-    <button class="nav-logout-btn" onclick="logout()">Logout</button>
-  </div>
-  <button class="nav-login-btn" id="nav-login-btn" onclick="openLogin()">🔐 LOGIN</button>
+  <div class="owner-badge" id="ownerBadge" style="display:none">👑 OWNER</div>
 </nav>
 
-<!-- MAIN -->
-<main>
-
-  <!-- ===== LANDING PAGE ===== -->
-  <div id="page-landing">
-
-    <div class="landing-logo-wrap">
-      <div class="landing-crown">👑</div>
-      <div class="landing-logo-fallback">🐯</div>
-    </div>
-
-    <div class="welcome-text">✦ SELAMAT DATANG DI ✦</div>
-    <h1 class="landing-title">
-      <span class="al">AL</span>
-      <span class="studio">STUDIO</span>
-    </h1>
-    <p class="landing-tagline">Your Idea, Our Creation!</p>
-    <div class="landing-sub">Build · Code · Create</div>
-
-    <div class="landing-about">
-      <div class="about-title">🏢 SIAPA AL STUDIO?</div>
-      <p class="about-desc">
-        <strong style="color:var(--blue3)">AL STUDIO</strong> adalah komunitas developer &amp; Roblox builder Indonesia yang berdedikasi menghadirkan tools, bot, dan layanan berkualitas tinggi. Kami menyediakan <strong>spoofer profesional</strong>, <strong>sewa bot WhatsApp</strong> fitur lengkap, <strong>social media boost</strong>, hingga <strong>AI assistant</strong> — semua dalam satu platform.
-        <br><br>
-        Didirikan dengan semangat <em>"dari ide jadi nyata"</em>, AL STUDIO telah melayani ratusan pengguna Indonesia dengan layanan yang terpercaya, cepat, dan harga terjangkau.
-      </p>
-      <div class="about-features">
-        <div class="about-feat"><span class="about-feat-icon">🛡️</span> Spoofer &amp; Anti-Ban Tools</div>
-        <div class="about-feat"><span class="about-feat-icon">🤖</span> Sewa Bot WhatsApp</div>
-        <div class="about-feat"><span class="about-feat-icon">💉</span> Social Media Boost</div>
-        <div class="about-feat"><span class="about-feat-icon">🧠</span> AI Assistant Chat</div>
-        <div class="about-feat"><span class="about-feat-icon">🎮</span> Roblox Studio Tools</div>
-        <div class="about-feat"><span class="about-feat-icon">🔧</span> Custom Script &amp; Code</div>
-      </div>
-    </div>
-
-    <div class="landing-stats">
-      <div class="stat-box">
-        <span class="stat-num">500+</span>
-        <span class="stat-label">USER AKTIF</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num">24/7</span>
-        <span class="stat-label">ONLINE</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num">10+</span>
-        <span class="stat-label">TOOLS TERSEDIA</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num">100%</span>
-        <span class="stat-label">TRUSTED</span>
-      </div>
-    </div>
-
-    <div class="landing-cta-wrap">
-      <button class="cta-primary" onclick="openLogin()">🔐 MASUK KE DASHBOARD</button>
-      <button class="cta-secondary" onclick="scrollToContact()">📞 HUBUNGI KAMI</button>
-    </div>
-
-    <div class="scroll-hint">
-      <span class="scroll-arrow">⌄</span>
-      SCROLL UNTUK INFO LEBIH LANJUT
-    </div>
-
-    <!-- Contact section below fold -->
-    <div id="contact-section" style="margin-top:80px;width:100%;max-width:600px;text-align:center;position:relative;z-index:1;">
-      <div style="font-family:var(--font-title);font-size:12px;font-weight:700;color:var(--blue);letter-spacing:3px;margin-bottom:20px;">📞 HUBUNGI KAMI</div>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="https://wa.me/6285960336603" target="_blank"
-           style="background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.4);color:#25d366;padding:14px 28px;border-radius:10px;font-family:var(--font-title);font-size:11px;font-weight:700;letter-spacing:1px;text-decoration:none;transition:all 0.3s;display:flex;align-items:center;gap:8px;">
-          <span style="font-size:18px;">📱</span> WhatsApp OWNER
-        </a>
-        <a href="https://t.me/alstudiobot" target="_blank"
-           style="background:rgba(0,136,204,0.15);border:1px solid rgba(0,136,204,0.4);color:#0088cc;padding:14px 28px;border-radius:10px;font-family:var(--font-title);font-size:11px;font-weight:700;letter-spacing:1px;text-decoration:none;transition:all 0.3s;display:flex;align-items:center;gap:8px;">
-          <span style="font-size:18px;">✈️</span> Telegram
-        </a>
-      </div>
-      <p style="margin-top:16px;font-size:12px;color:var(--muted);">© 2024 AL STUDIO COMMUNITY · Build · Code · Create</p>
+<!-- ═══════════════════════════════════════════════
+     PAGE: INJECT FOLLOWERS
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-inject">
+  <div class="hero">
+    <div class="hero-logo">AL STUDIO</div>
+    <div class="hero-sub">Build · Code · Create</div>
+    <div class="hero-desc">
+      <span class="pulse-dot"></span>
+      Panel suntik followers otomatis — proses 5 menit, real-time visible
     </div>
   </div>
 
-  <!-- ===== DASHBOARD (after login) ===== -->
-  <div id="page-dashboard">
-    <div class="dash-nav" id="dash-nav">
-      <button class="dash-tab active" onclick="switchTab('home')" data-tab="home">🏠 Home</button>
-      <button class="dash-tab" onclick="switchTab('spoof')" data-tab="spoof">🛡️ Spoofer</button>
-      <button class="dash-tab" onclick="switchTab('sewa')" data-tab="sewa">🤖 Sewa Bot</button>
-      <button class="dash-tab" onclick="switchTab('suntik')" data-tab="suntik">💉 Suntik Sosmed</button>
-      <button class="dash-tab" onclick="switchTab('ai')" data-tab="ai">🧠 AL AI</button>
-      <button class="dash-tab owner-only" onclick="switchTab('owner')" data-tab="owner">👑 Owner Panel</button>
+  <!-- STAT ROW -->
+  <div class="stat-grid" id="injectStats">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">0</div>
+      <div class="stat-label">Total Disuntik</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statToday">0</div>
+      <div class="stat-label">Hari Ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statQueue">0</div>
+      <div class="stat-label">Antrian</div>
+    </div>
+  </div>
+
+  <!-- STEP INDICATOR -->
+  <div class="steps">
+    <div class="step active" id="step1">
+      <div class="step-num">1</div>
+      <span>Pilih Paket</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step2">
+      <div class="step-num">2</div>
+      <span>Bayar</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step3">
+      <div class="step-num">3</div>
+      <span>Proses</span>
+    </div>
+  </div>
+
+  <!-- STEP 1: PILIH PAKET -->
+  <div id="injectStep1">
+    <div class="card">
+      <div class="card-title">Target Akun</div>
+      <div class="input-row">
+        <label class="input-label">Platform</label>
+        <select id="platformSelect" onchange="onPlatformChange()">
+          <option value="roblox">Roblox</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
+      </div>
+      <div class="input-row">
+        <label class="input-label">Link Profil</label>
+        <input type="text" id="targetUsername" placeholder="Paste link profil di sini..." oninput="validateLink(this)" />
+        <div id="linkHint" style="margin-top:6px; font-size:0.72rem; color:var(--muted); font-family:'Share Tech Mono',monospace;"></div>
+        <div id="linkStatus" style="margin-top:5px; font-size:0.75rem;"></div>
+      </div>
     </div>
 
-    <div class="dash-content">
-
-      <!-- Welcome banner -->
-      <div class="dash-welcome">
-        <div class="dash-welcome-icon">🐯</div>
-        <div class="dash-welcome-text">
-          <h2>SELAMAT DATANG DI AL STUDIO COMMUNITY! 🎉</h2>
-          <p>Halo, <strong id="dash-uname" style="color:var(--blue3)">User</strong>! Semua tools siap digunakan. Pilih menu di atas untuk mulai.</p>
-        </div>
-        <div class="owner-badge owner-only" id="owner-badge">👑 OWNER</div>
-      </div>
-
-      <!-- HOME TAB -->
-      <div class="section active" id="tab-home">
-        <div class="tool-grid">
-          <div class="tool-card" onclick="switchTab('spoof')">
-            <div class="tool-card-icon">🛡️</div>
-            <div class="tool-card-name">SPOOFER</div>
-            <div class="tool-card-desc">Device ID, IMEI, MAC Address, IP Spoofer untuk berbagai kebutuhan</div>
-          </div>
-          <div class="tool-card" onclick="switchTab('sewa')">
-            <div class="tool-card-icon">🤖</div>
-            <div class="tool-card-name">SEWA BOT</div>
-            <div class="tool-card-desc">Bot WhatsApp fitur lengkap — Roblox, downloader, moderasi grup</div>
-          </div>
-          <div class="tool-card" onclick="switchTab('suntik')">
-            <div class="tool-card-icon">💉</div>
-            <div class="tool-card-name">SUNTIK SOSMED</div>
-            <div class="tool-card-desc">Tambah followers, like, viewers TikTok, Instagram, dan WhatsApp Channel</div>
-          </div>
-          <div class="tool-card" onclick="switchTab('ai')">
-            <div class="tool-card-icon">🧠</div>
-            <div class="tool-card-name">AL AI CHAT</div>
-            <div class="tool-card-desc">Bicara langsung dengan AI — bantu coding, pertanyaan, dan lainnya</div>
-          </div>
-        </div>
-
-        <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:8px;">
-          <div style="font-family:var(--font-title);font-size:12px;font-weight:700;color:var(--blue);letter-spacing:2px;margin-bottom:16px;">📢 INFORMASI</div>
-          <div style="font-size:14px;color:rgba(232,244,255,0.75);line-height:1.8;">
-            ✦ Untuk sewa bot / suntik sosmed, hubungi owner via WhatsApp setelah pembayaran.<br>
-            ✦ Spoofer tool tersedia langsung di menu Spoofer.<br>
-            ✦ AL AI menggunakan Claude — masukkan API key Anthropic untuk mengaktifkan.<br>
-            ✦ Kontak Owner: <a href="https://wa.me/6285960336603" target="_blank" style="color:var(--blue3);text-decoration:none;">+62 859-6033-6603</a>
+    <div class="card">
+      <div class="card-title" id="pkgCardTitle">Pilih Paket Followers</div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+      <div class="text-center mt-10" id="pkgSummary" style="display:none">
+        <div class="status-box info" style="text-align:left">
+          <span>📦</span>
+          <div>
+            <b id="pkgSummaryName">-</b><br>
+            <span id="pkgSummaryDetail" style="font-size:0.78rem"></span>
           </div>
         </div>
       </div>
-
-      <!-- SPOOF TAB -->
-      <div class="section" id="tab-spoof">
-        <div class="section-header">
-          <div style="font-size:24px;">🛡️</div>
-          <div class="section-title">SPOOF <span>TOOLS</span></div>
-        </div>
-        <div class="spoof-grid">
-
-          <!-- Device ID Spoofer -->
-          <div class="spoof-card">
-            <div class="spoof-card-title">🔑 DEVICE ID SPOOFER</div>
-            <div class="form-group">
-              <label class="form-label">FORMAT</label>
-              <select class="form-select" id="did-format">
-                <option value="hex">HEX (Standard)</option>
-                <option value="uuid">UUID Format</option>
-                <option value="android">Android ID</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">JUMLAH GENERATE</label>
-              <input class="form-input" type="number" id="did-count" value="1" min="1" max="20">
-            </div>
-            <button class="btn" onclick="spoofDeviceId()">⚡ GENERATE</button>
-            <div class="output-box" id="did-out">Klik Generate untuk membuat Device ID baru...</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="copyOut('did-out')">📋 Copy</button>
-          </div>
-
-          <!-- IMEI Spoofer -->
-          <div class="spoof-card">
-            <div class="spoof-card-title">📱 IMEI SPOOFER</div>
-            <div class="form-group">
-              <label class="form-label">BRAND PREFIX</label>
-              <select class="form-select" id="imei-brand">
-                <option value="">Random</option>
-                <option value="35">Samsung (35)</option>
-                <option value="86">Xiaomi (86)</option>
-                <option value="35">iPhone (35)</option>
-                <option value="35">Vivo (35)</option>
-                <option value="86">Oppo (86)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">JUMLAH</label>
-              <input class="form-input" type="number" id="imei-count" value="1" min="1" max="10">
-            </div>
-            <button class="btn" onclick="spoofImei()">⚡ GENERATE</button>
-            <div class="output-box" id="imei-out">Klik Generate untuk membuat IMEI baru...</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="copyOut('imei-out')">📋 Copy</button>
-          </div>
-
-          <!-- MAC Address Spoofer -->
-          <div class="spoof-card">
-            <div class="spoof-card-title">🌐 MAC ADDRESS SPOOFER</div>
-            <div class="form-group">
-              <label class="form-label">TIPE</label>
-              <select class="form-select" id="mac-type">
-                <option value="random">Fully Random</option>
-                <option value="wifi">WiFi Adapter</option>
-                <option value="eth">Ethernet</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">JUMLAH</label>
-              <input class="form-input" type="number" id="mac-count" value="1" min="1" max="10">
-            </div>
-            <button class="btn" onclick="spoofMac()">⚡ GENERATE</button>
-            <div class="output-box" id="mac-out">Klik Generate untuk membuat MAC Address...</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="copyOut('mac-out')">📋 Copy</button>
-          </div>
-
-          <!-- IP Faker -->
-          <div class="spoof-card">
-            <div class="spoof-card-title">🌍 IP ADDRESS FAKER</div>
-            <div class="form-group">
-              <label class="form-label">REGION</label>
-              <select class="form-select" id="ip-region">
-                <option value="id">Indonesia</option>
-                <option value="us">United States</option>
-                <option value="sg">Singapore</option>
-                <option value="jp">Japan</option>
-                <option value="random">Random</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">JUMLAH</label>
-              <input class="form-input" type="number" id="ip-count" value="1" min="1" max="20">
-            </div>
-            <button class="btn" onclick="spoofIp()">⚡ GENERATE</button>
-            <div class="output-box" id="ip-out">Klik Generate untuk membuat IP Address...</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="copyOut('ip-out')">📋 Copy</button>
-          </div>
-
-          <!-- Serial Number -->
-          <div class="spoof-card">
-            <div class="spoof-card-title">🔢 SERIAL NUMBER GEN</div>
-            <div class="form-group">
-              <label class="form-label">DEVICE TYPE</label>
-              <select class="form-select" id="sn-type">
-                <option value="android">Android</option>
-                <option value="ios">iOS/iPhone</option>
-                <option value="pc">PC/Laptop</option>
-                <option value="router">Router</option>
-              </select>
-            </div>
-            <button class="btn" onclick="spoofSerial()">⚡ GENERATE</button>
-            <div class="output-box" id="sn-out">Klik Generate untuk membuat Serial Number...</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="copyOut('sn-out')">📋 Copy</button>
-          </div>
-
-          <!-- Fake Identity -->
-          <div class="spoof-card">
-            <div class="spoof-card-title">🎭 FAKE IDENTITY GEN</div>
-            <div class="form-group">
-              <label class="form-label">GENDER</label>
-              <select class="form-select" id="id-gender">
-                <option value="random">Random</option>
-                <option value="male">Laki-laki</option>
-                <option value="female">Perempuan</option>
-              </select>
-            </div>
-            <button class="btn" onclick="spoofIdentity()">⚡ GENERATE</button>
-            <div class="output-box" id="id-out">Klik Generate untuk membuat Identitas Palsu...</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="copyOut('id-out')">📋 Copy</button>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- SEWA BOT TAB -->
-      <div class="section" id="tab-sewa">
-        <div class="section-header">
-          <div style="font-size:24px;">🤖</div>
-          <div class="section-title">SEWA <span>BOT</span></div>
-        </div>
-
-        <div class="sewa-info-box">
-          <div style="font-size:13px;color:var(--muted);letter-spacing:1px;">HARGA SEWA / BULAN</div>
-          <div class="sewa-price-big">Rp 15.000</div>
-          <div style="font-size:13px;color:rgba(232,244,255,0.7);">Bot WhatsApp berbasis Baileys · Aktif 24/7 · Setup oleh owner</div>
-          <div class="sewa-features">
-            <div class="sewa-feat">Roblox Tools (Group, Badge, Rank)</div>
-            <div class="sewa-feat">Social Media Boost (Suntik)</div>
-            <div class="sewa-feat">Downloader TikTok, YT, IG, Spotify</div>
-            <div class="sewa-feat">Moderasi Grup (Kick, Mute, TagAll)</div>
-            <div class="sewa-feat">Auto Welcome &amp; Goodbye</div>
-            <div class="sewa-feat">Anti Link &amp; Anti Bug</div>
-            <div class="sewa-feat">Game Mini (Tebak Kata, dll)</div>
-            <div class="sewa-feat">Support 24/7 by Owner</div>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
-
-          <!-- QRIS Payment -->
-          <div class="payment-box">
-            <div class="payment-title">💳 PEMBAYARAN QRIS</div>
-            <div class="qris-container">
-              <div class="qris-placeholder">
-                <div style="font-size:40px;">📱</div>
-                <div style="font-size:11px;color:#333;text-align:center;">SCAN QRIS<br>AL STUDIO</div>
-                <div style="font-size:9px;color:#666;margin-top:4px;">ID1026474760125A01</div>
-              </div>
-            </div>
-            <div class="qris-id">QRIS ID: ID1026474760125A01</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:10px" onclick="copyText('ID1026474760125A01','QRIS ID di-copy!')">📋 Copy QRIS ID</button>
-          </div>
-
-          <!-- DANA Payment -->
-          <div class="payment-box">
-            <div class="payment-title">💙 TRANSFER DANA</div>
-            <div style="font-size:40px;margin:20px 0;">💙</div>
-            <div class="dana-box">
-              <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;">NOMOR DANA OWNER</div>
-              <div class="dana-number">0812-1334-0817</div>
-            </div>
-            <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">A/N: AL STUDIO</div>
-            <button class="btn btn-secondary btn-sm" onclick="copyText('081213340817','Nomor DANA di-copy!')">📋 Copy Nomor</button>
-          </div>
-        </div>
-
-        <div style="background:rgba(255,165,0,0.08);border:1px solid rgba(255,165,0,0.3);border-radius:12px;padding:20px;">
-          <div style="font-family:var(--font-title);font-size:11px;font-weight:700;color:#ffa500;letter-spacing:2px;margin-bottom:12px;">📋 CARA SEWA</div>
-          <ol style="font-size:13px;color:rgba(232,244,255,0.75);line-height:2;padding-left:16px;">
-            <li>Transfer Rp 15.000 via QRIS atau DANA</li>
-            <li>Screenshot bukti pembayaran</li>
-            <li>Kirim ke WA Owner: <a href="https://wa.me/6285960336603" target="_blank" style="color:var(--blue3);text-decoration:none;">+62 859-6033-6603</a></li>
-            <li>Kasih tau nomor WA yang mau dipasangi bot</li>
-            <li>Owner setup bot — siap dalam 1-5 menit</li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- SUNTIK SOSMED TAB -->
-      <div class="section" id="tab-suntik">
-        <div class="section-header">
-          <div style="font-size:24px;">💉</div>
-          <div class="section-title">SUNTIK <span>SOSMED</span></div>
-        </div>
-        <div style="background:rgba(0,170,255,0.06);border:1px solid rgba(0,170,255,0.2);border-radius:12px;padding:16px;margin-bottom:20px;font-size:13px;color:rgba(232,244,255,0.75);">
-          💡 Untuk order: pilih paket, hubungi owner via WA dengan menyebutkan paket, target akun/video, dan kirim bukti pembayaran.
-          Kontak: <a href="https://wa.me/6285960336603" style="color:var(--blue3);text-decoration:none;">+62 859-6033-6603</a>
-        </div>
-        <div class="price-grid" id="price-grid"></div>
-      </div>
-
-      <!-- AI CHAT TAB -->
-      <div class="section" id="tab-ai">
-        <div class="section-header">
-          <div style="font-size:24px;">🧠</div>
-          <div class="section-title">AL <span>AI</span> CHAT</div>
-        </div>
-
-        <div class="api-setup" id="api-setup-box">
-          <span style="font-size:16px;">🔑</span>
-          <input type="password" id="api-key-input" placeholder="Masukkan Anthropic API Key untuk mengaktifkan AI...">
-          <button onclick="saveApiKey()">Simpan</button>
-        </div>
-
-        <div class="chat-wrap">
-          <div class="chat-header">
-            <div class="chat-ai-avatar">🤖</div>
-            <div>
-              <div class="chat-ai-name">AL STUDIO AI</div>
-              <div class="chat-ai-status">● Online</div>
-            </div>
-          </div>
-          <div class="chat-msgs" id="chat-msgs">
-            <div class="msg">
-              <div class="msg-avatar">🤖</div>
-              <div class="msg-bubble">Halo! Gw AL STUDIO AI, asisten digital AL STUDIO. Mau tanya apa hari ini? 😊<br><br><small style="color:var(--muted)">Note: Butuh Anthropic API Key untuk menjawab.</small></div>
-            </div>
-          </div>
-          <div class="chat-input-wrap">
-            <textarea class="chat-input" id="chat-input" placeholder="Ketik pesan..." rows="1" onkeydown="chatEnter(event)" oninput="autoResize(this)"></textarea>
-            <button class="chat-send-btn" id="chat-send-btn" onclick="sendChat()">➤</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- OWNER PANEL TAB -->
-      <div class="section owner-only" id="tab-owner">
-        <div class="section-header">
-          <div style="font-size:24px;">👑</div>
-          <div class="section-title">OWNER <span>PANEL</span></div>
-        </div>
-        <div class="owner-panel-grid">
-          <div class="owner-card">
-            <div class="owner-card-title">📊 STATISTIK</div>
-            <div class="owner-stat"><span class="owner-stat-label">Akses hari ini</span><span class="owner-stat-val" id="stat-access">—</span></div>
-            <div class="owner-stat"><span class="owner-stat-label">Waktu aktif</span><span class="owner-stat-val" id="stat-uptime">—</span></div>
-            <div class="owner-stat"><span class="owner-stat-label">Status server</span><span class="owner-stat-val" style="color:#00ff88">ONLINE ✓</span></div>
-          </div>
-          <div class="owner-card">
-            <div class="owner-card-title">⚙️ KONFIGURASI</div>
-            <div class="owner-stat"><span class="owner-stat-label">Harga sewa</span><span class="owner-stat-val">Rp 15.000</span></div>
-            <div class="owner-stat"><span class="owner-stat-label">QRIS ID</span><span class="owner-stat-val" style="font-size:11px;">ID1026474760125A01</span></div>
-            <div class="owner-stat"><span class="owner-stat-label">No. DANA</span><span class="owner-stat-val">081213340817</span></div>
-            <div class="owner-stat"><span class="owner-stat-label">No. Owner</span><span class="owner-stat-val">6285960336603</span></div>
-          </div>
-        </div>
-        <div class="owner-card" style="margin-bottom:16px;">
-          <div class="owner-card-title">📢 BROADCAST (COMING SOON)</div>
-          <div class="form-group"><textarea class="form-input" rows="3" placeholder="Pesan broadcast ke semua user..."></textarea></div>
-          <button class="btn" style="width:auto;padding:10px 24px;" onclick="toast('Fitur broadcast coming soon!','')">📢 Broadcast</button>
-        </div>
-      </div>
-
-    </div><!-- /dash-content -->
-  </div><!-- /page-dashboard -->
-
-</main>
-
-<!-- LOGIN MODAL -->
-<div class="modal-bg" id="login-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeLogin()">✕</button>
-    <div class="modal-logo">
-      <div style="font-size:36px;margin-bottom:8px;">🐯</div>
-      <div class="modal-logo-title">AL STUDIO</div>
-      <div class="modal-logo-sub">Build · Code · Create</div>
+      <button class="btn btn-primary btn-block mt-10" onclick="toStep2()" id="btnToStep2" disabled>
+        Lanjut ke Pembayaran →
+      </button>
     </div>
-    <div class="modal-title">🔐 LOGIN AKUN</div>
-    <div class="modal-input-group">
-      <label class="modal-label">EMAIL</label>
-      <input class="modal-input" type="email" id="login-email" placeholder="email@example.com" onkeydown="loginEnter(event)">
+  </div>
+
+  <!-- STEP 2: PEMBAYARAN -->
+  <div id="injectStep2" style="display:none">
+    <div class="card">
+      <div class="card-title">Pilih Metode Pembayaran</div>
+      <div class="pay-methods">
+        <div class="pay-method" onclick="selectPay(this,'qris')">
+          <div class="pay-method-icon">📱</div>
+          <div class="pay-method-name">QRIS</div>
+          <div class="pay-method-desc">Scan & bayar semua e-wallet</div>
+        </div>
+        <div class="pay-method" onclick="selectPay(this,'dana')">
+          <div class="pay-method-icon">💙</div>
+          <div class="pay-method-name">DANA</div>
+          <div class="pay-method-desc">Transfer ke 081213340817</div>
+        </div>
+      </div>
+
+      <!-- QRIS PAYMENT -->
+      <div id="payQris" style="display:none; margin-top:20px;">
+        <div class="qris-box">
+          <!-- Foto QRIS dari AL STUDIO (embedded sebagai placeholder visual) -->
+          <div style="background: linear-gradient(135deg, #0057ff, #00c3ff); border-radius: 10px; padding: 20px; color:#fff; font-weight:900; font-size:1.1rem; letter-spacing:2px; margin-bottom:12px;">
+            AL STUDIO
+            <div style="font-size:0.7rem; font-weight:400; letter-spacing:1px; opacity:.8; margin-top:4px;">Build · Code · Create</div>
+          </div>
+          <!-- QRIS Image placeholder — ganti src dengan path gambar QRIS asli -->
+          <img id="qrisImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Crect width='260' height='260' fill='%23fff'/%3E%3Ctext x='130' y='120' text-anchor='middle' font-size='14' fill='%23333' font-family='Arial'%3E%5BQRIS AL STUDIO%5D%3C/text%3E%3Ctext x='130' y='145' text-anchor='middle' font-size='11' fill='%23666' font-family='Arial'%3EID1026474760125A01%3C/text%3E%3Ctext x='130' y='165' text-anchor='middle' font-size='10' fill='%23999' font-family='Arial'%3EGanti dengan foto QRIS asli%3C/text%3E%3C/svg%3E" alt="QRIS AL STUDIO" style="width:100%; border-radius:4px;">
+          <div class="qris-label">
+            AL STUDIO, Service<br>
+            NMID: ID1026474760125A01<br>
+            <span style="color:#0057ff; font-size:0.65rem;">Didukung semua e-wallet · GPN</span>
+          </div>
+        </div>
+        <div class="status-box info mt-10">
+          <span>ℹ️</span>
+          <div>Scan QRIS di atas lalu kirim bukti bayar ke owner. Konfirmasi otomatis maks <b>5 menit</b>.</div>
+        </div>
+      </div>
+
+      <!-- DANA PAYMENT -->
+      <div id="payDana" style="display:none; margin-top:20px;">
+        <div class="card" style="background: linear-gradient(135deg, rgba(0,100,255,0.12), rgba(0,195,255,0.08)); border-color: rgba(0,195,255,0.3);">
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:8px;">💙</div>
+            <div style="font-weight:900; font-size:1.1rem; color: var(--accent); letter-spacing:2px;">DANA</div>
+            <div style="font-size:1.6rem; font-weight:900; margin:12px 0; letter-spacing:3px;" id="danaNumber">081213340817</div>
+            <div style="font-size:0.8rem; color: var(--muted);">a.n. AL STUDIO</div>
+            <button class="btn btn-secondary btn-sm mt-10" onclick="copyDana()">📋 Salin Nomor</button>
+          </div>
+          <div class="divider"></div>
+          <div style="font-size:0.8rem; color: var(--muted); line-height:1.6;">
+            Transfer nominal persis <b id="danaAmount" style="color:var(--accent)">-</b> lalu screenshot bukti.<br>
+            Kirim ke owner: <b style="color:var(--accent)">wa.me/6285960336603</b>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="modal-input-group">
-      <label class="modal-label">PASSWORD</label>
-      <input class="modal-input" type="password" id="login-pass" placeholder="••••••••" onkeydown="loginEnter(event)">
+
+    <div class="gap-10">
+      <button class="btn btn-secondary" onclick="backToStep1()" style="flex:1">← Kembali</button>
+      <button class="btn btn-primary" onclick="confirmPayment()" id="btnConfirmPay" disabled style="flex:2">
+        ✅ Konfirmasi Bayar
+      </button>
     </div>
-    <button class="modal-btn" onclick="doLogin()">🚀 MASUK</button>
-    <div class="modal-err" id="login-err"></div>
+  </div>
+
+  <!-- STEP 3: PROSES INJECT -->
+  <div id="injectStep3" style="display:none">
+    <div class="card">
+      <div class="card-title">Status Proses Suntik</div>
+      <div class="text-center" style="margin-bottom:20px;">
+        <div class="countdown-display" id="countdown">05:00</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:4px; letter-spacing:2px;">ESTIMASI SELESAI</div>
+      </div>
+      <div class="progress-wrap" style="margin-bottom:6px;">
+        <div class="progress-bar" id="injectProgress" style="width:0%"></div>
+      </div>
+      <div class="progress-label">
+        <span id="injectedCount">0 injected</span>
+        <span id="injectedTarget">/ 0</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- BOT DOTS VISUAL -->
+      <div class="section-label">Bot Workers</div>
+      <div class="bots-visual" id="botsVisual"></div>
+
+      <!-- LOG -->
+      <div class="section-label mt-20">System Log</div>
+      <div class="bot-log" id="injectLog">
+        <div class="log-line"><span class="log-info">[SYSTEM]</span> AL STUDIO Inject Engine v2.0 ready.</div>
+      </div>
+    </div>
+    <div class="card" id="injectDoneCard" style="display:none">
+      <div class="status-box success">
+        <span>✅</span>
+        <div>
+          <b>Suntik selesai!</b><br>
+          <span id="injectDoneSummary" style="font-size:0.8rem"></span>
+        </div>
+      </div>
+      <div id="historyList"></div>
+    </div>
   </div>
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
+<!-- ═══════════════════════════════════════════════
+     PAGE: SEWA BOT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-sewa">
+  <div class="card">
+    <div class="card-title">Sewa Bot AL STUDIO</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="sewaActive">0</div>
+        <div class="stat-label">Aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="sewaTotal">0</div>
+        <div class="stat-label">Total Sewa</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="sewaRevenue">0</div>
+        <div class="stat-label">Revenue</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Paket Sewa</div>
+    <div class="pkg-grid">
+      <div class="pkg-card" onclick="sewaPkg(this, '1 Bulan', 15000)">
+        <div class="pkg-name">BASIC</div>
+        <div class="pkg-amount">1 Bln</div>
+        <div class="pkg-price">Rp 15.000</div>
+        <div class="pkg-badge">all feature</div>
+      </div>
+      <div class="pkg-card" onclick="sewaPkg(this, '3 Bulan', 40000)">
+        <div class="pkg-popular">HEMAT</div>
+        <div class="pkg-name">MEDIUM</div>
+        <div class="pkg-amount">3 Bln</div>
+        <div class="pkg-price">Rp 40.000</div>
+        <div class="pkg-badge">all feature</div>
+      </div>
+      <div class="pkg-card" onclick="sewaPkg(this, '6 Bulan', 70000)">
+        <div class="pkg-name">PRO</div>
+        <div class="pkg-amount">6 Bln</div>
+        <div class="pkg-price">Rp 70.000</div>
+        <div class="pkg-badge">all feature</div>
+      </div>
+      <div class="pkg-card owner-only" onclick="sewaPkg(this, 'Lifetime', 0)" style="border-color:var(--gold); display:none;">
+        <div class="pkg-popular" style="background:var(--gold);color:#000">GRATIS</div>
+        <div class="pkg-name" style="color:var(--gold)">OWNER</div>
+        <div class="pkg-amount">∞</div>
+        <div class="pkg-price" style="color:var(--gold)">Unlimited</div>
+        <div class="pkg-badge">bypass semua</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="sewaOrderCard" style="display:none">
+    <div class="card-title">Order Sewa</div>
+    <div id="sewaOrderContent"></div>
+    <div id="sewaPaySection" style="display:none; margin-top:14px;">
+      <div class="pay-methods">
+        <div class="pay-method" onclick="selectSewaPay(this,'qris')">
+          <div class="pay-method-icon">📱</div>
+          <div class="pay-method-name">QRIS</div>
+        </div>
+        <div class="pay-method" onclick="selectSewaPay(this,'dana')">
+          <div class="pay-method-icon">💙</div>
+          <div class="pay-method-name">DANA</div>
+        </div>
+      </div>
+      <div id="sewaPayDetail" style="margin-top:14px;"></div>
+      <button class="btn btn-primary btn-block mt-10" onclick="activateSewa()">
+        ✅ Aktifkan Sewa
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Daftar Sewa Aktif</div>
+    <div id="sewaList">
+      <div class="status-box info"><span>ℹ️</span><div>Belum ada sewa aktif.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: AI CHAT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-ai">
+  <div class="card" style="padding:0; overflow:hidden;">
+    <div style="padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+      <div class="card-title" style="margin:0">🧠 AL STUDIO AI</div>
+      <div style="font-size:0.72rem; color:var(--muted);">
+        <span class="pulse-dot"></span> Online
+      </div>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg ai">
+        Halo! Gw AL STUDIO AI, asisten lu buat semua yang berhubungan sama bot, coding, dan kebutuhan AL STUDIO. Mau tanya apa?
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="btn btn-primary btn-sm" onclick="sendChat()" id="chatSendBtn">
+        <span id="chatSendIcon">➤</span>
+      </button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title">Konfigurasi AI</div>
+    <div class="input-row">
+      <label class="input-label">API Key (Claude / OpenAI / Gemini)</label>
+      <input type="text" id="aiApiKey" placeholder="sk-... atau AIza..." />
+    </div>
+    <div class="input-row">
+      <label class="input-label">Provider</label>
+      <select id="aiProvider">
+        <option value="claude">Anthropic Claude (Sonnet)</option>
+        <option value="openai">OpenAI GPT-4o</option>
+        <option value="gemini">Google Gemini</option>
+      </select>
+    </div>
+    <button class="btn btn-secondary btn-sm" onclick="saveAiConfig()">💾 Simpan Config</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: OWNER PANEL
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-owner">
+  <div class="status-box warn" style="margin-bottom:20px;" id="ownerLockMsg">
+    <span>🔒</span>
+    <div>Panel owner terkunci. Masukkan password owner.</div>
+  </div>
+  <div class="card" id="ownerLoginCard">
+    <div class="card-title">Login Owner</div>
+    <div class="input-row">
+      <label class="input-label">Password Owner</label>
+      <input type="text" id="ownerPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')ownerLogin()" />
+    </div>
+    <button class="btn btn-gold btn-block" onclick="ownerLogin()">👑 Login Owner</button>
+  </div>
+
+  <div id="ownerContent" style="display:none">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="ownerStatInject">0</div>
+        <div class="stat-label">Total Inject</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="ownerStatSewa">0</div>
+        <div class="stat-label">Total Sewa</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="ownerStatRevenue">Rp0</div>
+        <div class="stat-label">Revenue</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Owner Controls</div>
+
+      <div class="owner-toggle">
+        <div class="toggle-info">
+          <div class="toggle-title">🔑 Owner Bypass</div>
+          <div class="toggle-desc">Owner suntik unlimited gratis selamanya</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked disabled>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="owner-toggle">
+        <div class="toggle-info">
+          <div class="toggle-title">🤖 Sewa Free Owner</div>
+          <div class="toggle-desc">Aktifkan sewa tanpa bayar untuk owner</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked disabled>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="owner-toggle">
+        <div class="toggle-info">
+          <div class="toggle-title">⚡ Auto Confirm Bayar</div>
+          <div class="toggle-desc">Konfirmasi pembayaran otomatis (simulasi)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleAutoConfirm" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="owner-toggle">
+        <div class="toggle-info">
+          <div class="toggle-title">🛡️ Anti Abuse</div>
+          <div class="toggle-desc">Rate limit untuk non-owner</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleAntiAbuse">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Manual Inject (Owner Unlimited)</div>
+      <div class="input-row">
+        <label class="input-label">Username Target</label>
+        <input type="text" id="ownerUsername" placeholder="Username..." />
+      </div>
+      <div class="input-row">
+        <label class="input-label">Jumlah Followers</label>
+        <input type="number" id="ownerAmount" placeholder="Contoh: 50000" />
+      </div>
+      <button class="btn btn-gold btn-block" onclick="ownerInject()">⚡ Suntik Sekarang (Free)</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Manual Aktivasi Sewa</div>
+      <div class="input-row">
+        <label class="input-label">Group ID / Nomor</label>
+        <input type="text" id="ownerSewaTarget" placeholder="628xxx@g.us atau nomor..." />
+      </div>
+      <div class="input-row">
+        <label class="input-label">Durasi</label>
+        <select id="ownerSewaDurasi">
+          <option value="1">1 Bulan</option>
+          <option value="3">3 Bulan</option>
+          <option value="6">6 Bulan</option>
+          <option value="99">Lifetime</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="ownerActivateSewa()">✅ Aktifkan Sewa (Free)</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Inject History</div>
+      <div id="ownerHistory">
+        <div class="status-box info"><span>ℹ️</span><div>Belum ada riwayat.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
-// ===================== ACCOUNTS =====================
-const OWNER_ACCOUNTS = [
-  { email: 'owner@alstudio.id',   pass: btoa('ALStudio2024!'), name: 'AL STUDIO' },
-  { email: 'alstudio@owner.id',   pass: btoa('ALStudio2024!'), name: 'AL STUDIO' },
-  { email: 'admin@alstudio.id',   pass: btoa('ALAdmin2024!'),  name: 'AL STUDIO' }
-]
-
-function checkOwner(email, pass) {
-  const ec = email.trim().toLowerCase()
-  const pb = btoa(pass)
-  return OWNER_ACCOUNTS.some(o => o.email.toLowerCase() === ec && o.pass === pb)
-}
-function getOwnerName(email) {
-  return OWNER_ACCOUNTS.find(o => o.email.toLowerCase() === email.trim().toLowerCase())?.name || 'AL STUDIO'
-}
-
-// ===================== STATE =====================
-const STATE = {
-  loggedIn: false,
-  isOwner: false,
-  username: '',
-  chatHistory: [],
-  chatLock: false,
-  API_KEY: '',
-  API_SYS: 'Kamu adalah AL STUDIO AI, asisten komunitas AL STUDIO — komunitas developer dan Roblox builder Indonesia. Jawab dalam Bahasa Indonesia, singkat dan helpful.',
-  startTime: Date.now()
-}
-
-// ===================== PARTICLES =====================
-function initParticles() {
-  const c = document.getElementById('particles')
-  for(let i = 0; i < 20; i++) {
-    const p = document.createElement('div')
-    p.className = 'particle'
-    const size = Math.random() * 4 + 2
-    p.style.cssText = `
-      width:${size}px;height:${size}px;
-      left:${Math.random()*100}%;
-      animation-duration:${Math.random()*15+10}s;
-      animation-delay:${Math.random()*15}s;
-      opacity:0;
-    `
-    c.appendChild(p)
+// ═══════════════════════════════════════════
+// PLATFORM LINK CONFIG
+// ═══════════════════════════════════════════
+const PLATFORM_CFG = {
+  roblox: {
+    label: 'Roblox',
+    hint: 'Contoh: https://www.roblox.com/users/123456789/profile',
+    patterns: [
+      /^https?:\/\/(www\.)?roblox\.com\/users\/\d+\/profile\/?$/i,
+      /^https?:\/\/(www\.)?roblox\.com\/people\/[^/]+\/?$/i,
+    ],
+    extract: url => {
+      const m = url.match(/roblox\.com\/users\/(\d+)\/profile/i)
+        || url.match(/roblox\.com\/people\/([^/?#]+)/i)
+      return m ? m[1] : url
+    }
+  },
+  instagram: {
+    label: 'Instagram',
+    hint: 'Contoh: https://www.instagram.com/username/',
+    patterns: [
+      /^https?:\/\/(www\.)?instagram\.com\/([A-Za-z0-9_.]+)\/?(\?.*)?$/i,
+    ],
+    extract: url => {
+      const m = url.match(/instagram\.com\/([A-Za-z0-9_.]+)/i)
+      return m ? '@' + m[1] : url
+    }
+  },
+  tiktok: {
+    label: 'TikTok',
+    hint: 'Contoh: https://www.tiktok.com/@username',
+    patterns: [
+      /^https?:\/\/(www\.)?tiktok\.com\/@[A-Za-z0-9_.]+\/?(\?.*)?$/i,
+      /^https?:\/\/(vm\.)?tiktok\.com\/.+/i,
+    ],
+    extract: url => {
+      const m = url.match(/tiktok\.com\/@([A-Za-z0-9_.]+)/i)
+      return m ? '@' + m[1] : url
+    }
+  },
+  youtube: {
+    label: 'YouTube',
+    hint: 'Contoh: https://www.youtube.com/@channelname  atau  /channel/UCxxxxxxx',
+    patterns: [
+      /^https?:\/\/(www\.)?youtube\.com\/@[A-Za-z0-9_.-]+\/?(\?.*)?$/i,
+      /^https?:\/\/(www\.)?youtube\.com\/channel\/UC[A-Za-z0-9_-]+\/?(\?.*)?$/i,
+      /^https?:\/\/(www\.)?youtube\.com\/c\/[A-Za-z0-9_.-]+\/?(\?.*)?$/i,
+      /^https?:\/\/(www\.)?youtube\.com\/user\/[A-Za-z0-9_.-]+\/?(\?.*)?$/i,
+    ],
+    extract: url => {
+      const m = url.match(/youtube\.com\/@([A-Za-z0-9_.-]+)/i)
+        || url.match(/youtube\.com\/channel\/(UC[A-Za-z0-9_-]+)/i)
+        || url.match(/youtube\.com\/c\/([A-Za-z0-9_.-]+)/i)
+        || url.match(/youtube\.com\/user\/([A-Za-z0-9_.-]+)/i)
+      return m ? m[1] : url
+    }
   }
 }
-initParticles()
 
-// ===================== LOGIN / LOGOUT =====================
-function openLogin() {
-  document.getElementById('login-modal').classList.add('show')
-  setTimeout(() => document.getElementById('login-email').focus(), 300)
+function onPlatformChange() {
+  const plat = document.getElementById('platformSelect').value
+  const cfg = PLATFORM_CFG[plat]
+  document.getElementById('linkHint').textContent = cfg.hint
+  document.getElementById('targetUsername').value = ''
+  document.getElementById('linkStatus').textContent = ''
+  document.getElementById('btnToStep2').disabled = true
+  renderPkgGrid(plat)
 }
-function closeLogin() {
-  document.getElementById('login-modal').classList.remove('show')
-  document.getElementById('login-err').textContent = ''
-}
-function loginEnter(e) { if(e.key === 'Enter') doLogin() }
 
-function doLogin() {
-  const email = document.getElementById('login-email').value.trim()
-  const pass  = document.getElementById('login-pass').value
-  const errEl = document.getElementById('login-err')
+function validateLink(input) {
+  const val = input.value.trim()
+  const plat = document.getElementById('platformSelect').value
+  const cfg = PLATFORM_CFG[plat]
+  const statusEl = document.getElementById('linkStatus')
 
-  if(!email || !pass) { errEl.textContent = '⚠️ Email dan password wajib diisi!'; return }
-
-  const isOwner = checkOwner(email, pass)
-
-  // For non-owner: accept any email+pass combo (community member)
-  // But if email matches owner format and pass is wrong, reject
-  const isOwnerEmail = OWNER_ACCOUNTS.some(o => o.email.toLowerCase() === email.toLowerCase())
-  if(isOwnerEmail && !isOwner) {
-    errEl.textContent = '❌ Password owner salah!'
+  if (!val) {
+    statusEl.textContent = ''
+    document.getElementById('btnToStep2').disabled = true
     return
   }
 
-  // Login success
-  STATE.loggedIn = true
-  STATE.isOwner  = isOwner
-  STATE.username = isOwner ? getOwnerName(email) : email.split('@')[0]
-
-  closeLogin()
-  showDashboard()
-  toast(`Selamat datang, ${STATE.username}! 🎉`, 'ok')
+  const valid = cfg.patterns.some(p => p.test(val))
+  if (valid) {
+    const id = cfg.extract(val)
+    statusEl.innerHTML = `<span style="color:var(--success)">✅ Link valid — Target: <b>${id}</b></span>`
+    document.getElementById('btnToStep2').disabled = !STATE.selectedPkg
+  } else {
+    statusEl.innerHTML = `<span style="color:var(--danger)">❌ Format link tidak sesuai. ${cfg.hint}</span>`
+    document.getElementById('btnToStep2').disabled = true
+  }
 }
 
-function logout() {
-  STATE.loggedIn = false
-  STATE.isOwner  = false
-  STATE.username = ''
-  hideDashboard()
-  toast('Logout berhasil!', '')
+// ═══════════════════════════════════════════
+// HARGA PER PLATFORM
+// ═══════════════════════════════════════════
+const PLATFORM_PACKAGES = {
+  roblox: {
+    unit: 'Followers',
+    packages: [
+      { name: 'STARTER', amount: 100,   display: '100',  harga: 3000,   hargaCoret: null,   popular: false, vip: false },
+      { name: 'BASIC',   amount: 500,   display: '500',  harga: 10000,  hargaCoret: null,   popular: true,  vip: false },
+      { name: 'PRO',     amount: 1000,  display: '1K',   harga: 18000,  hargaCoret: null,   popular: false, vip: false },
+      { name: 'ULTRA',   amount: 5000,  display: '5K',   harga: 70000,  hargaCoret: null,   popular: false, vip: false },
+      { name: 'MAX',     amount: 10000, display: '10K',  harga: 120000, hargaCoret: null,   popular: false, vip: false },
+      { name: 'LEGEND',  amount: 50000, display: '50K',  harga: 500000, hargaCoret: 900000, popular: false, vip: true  },
+    ]
+  },
+  instagram: {
+    unit: 'Followers',
+    packages: [
+      { name: 'STARTER', amount: 100,   display: '100',  harga: 5000,   hargaCoret: null,   popular: false, vip: false },
+      { name: 'BASIC',   amount: 500,   display: '500',  harga: 15000,  hargaCoret: null,   popular: true,  vip: false },
+      { name: 'PRO',     amount: 1000,  display: '1K',   harga: 25000,  hargaCoret: null,   popular: false, vip: false },
+      { name: 'ULTRA',   amount: 5000,  display: '5K',   harga: 100000, hargaCoret: null,   popular: false, vip: false },
+      { name: 'MAX',     amount: 10000, display: '10K',  harga: 180000, hargaCoret: null,   popular: false, vip: false },
+      { name: 'LEGEND',  amount: 50000, display: '50K',  harga: 750000, hargaCoret: 1200000,popular: false, vip: true  },
+    ]
+  },
+  tiktok: {
+    unit: 'Followers',
+    packages: [
+      { name: 'STARTER', amount: 100,   display: '100',  harga: 4000,   hargaCoret: null,   popular: false, vip: false },
+      { name: 'BASIC',   amount: 500,   display: '500',  harga: 12000,  hargaCoret: null,   popular: true,  vip: false },
+      { name: 'PRO',     amount: 1000,  display: '1K',   harga: 20000,  hargaCoret: null,   popular: false, vip: false },
+      { name: 'ULTRA',   amount: 5000,  display: '5K',   harga: 85000,  hargaCoret: null,   popular: false, vip: false },
+      { name: 'MAX',     amount: 10000, display: '10K',  harga: 150000, hargaCoret: null,   popular: false, vip: false },
+      { name: 'LEGEND',  amount: 50000, display: '50K',  harga: 650000, hargaCoret: 1000000,popular: false, vip: true  },
+    ]
+  },
+  youtube: {
+    unit: 'Subscribers',
+    packages: [
+      { name: 'STARTER', amount: 100,   display: '100',  harga: 8000,   hargaCoret: null,   popular: false, vip: false },
+      { name: 'BASIC',   amount: 500,   display: '500',  harga: 25000,  hargaCoret: null,   popular: true,  vip: false },
+      { name: 'PRO',     amount: 1000,  display: '1K',   harga: 45000,  hargaCoret: null,   popular: false, vip: false },
+      { name: 'ULTRA',   amount: 5000,  display: '5K',   harga: 180000, hargaCoret: null,   popular: false, vip: false },
+      { name: 'MAX',     amount: 10000, display: '10K',  harga: 320000, hargaCoret: null,   popular: false, vip: false },
+      { name: 'LEGEND',  amount: 50000, display: '50K',  harga: 1300000,hargaCoret: 2000000,popular: false, vip: true  },
+    ]
+  }
 }
 
-function showDashboard() {
-  document.getElementById('page-landing').style.display = 'none'
-  document.getElementById('page-dashboard').style.display = 'block'
-  document.getElementById('nav-login-btn').style.display = 'none'
-  const nu = document.getElementById('nav-user')
-  nu.style.display = 'flex'
-  document.getElementById('nav-username').textContent = STATE.username
-  document.getElementById('dash-uname').textContent = STATE.username
+function renderPkgGrid(platform) {
+  const cfg = PLATFORM_PACKAGES[platform]
+  if (!cfg) return
+  const grid = document.getElementById('pkgGrid')
+  const title = document.getElementById('pkgCardTitle')
+  title.textContent = `Pilih Paket ${cfg.unit}`
 
-  if(STATE.isOwner) {
-    document.querySelectorAll('.owner-only').forEach(el => {
-      el.style.display = el.classList.contains('dash-tab') ? 'flex' : 'flex'
-    })
-    document.getElementById('owner-badge').style.display = 'inline-block'
+  // Reset selection
+  STATE.selectedPkg = null
+  document.getElementById('pkgSummary').style.display = 'none'
+  document.getElementById('btnToStep2').disabled = true
+
+  const platIcons = { roblox:'🎮', instagram:'📸', tiktok:'🎵', youtube:'▶️' }
+  const icon = platIcons[platform] || '🌐'
+
+  let html = cfg.packages.map(p => {
+    const hargaStr = p.hargaCoret
+      ? `<s>Rp${(p.hargaCoret/1000).toFixed(0)}rb</s> Rp${(p.harga/1000).toFixed(0)}rb`
+      : `Rp${p.harga.toLocaleString('id-ID')}`
+    const popularBadge = p.popular ? `<div class="pkg-popular">LARIS</div>` : ''
+    const vipStyle = p.vip ? `style="border-color:var(--gold)"` : ''
+    const nameStyle = p.vip ? `style="color:var(--gold)"` : ''
+    const vipBadge = p.vip ? `<div class="pkg-popular" style="background:var(--accent3);color:#fff">VIP</div>` : ''
+    return `
+      <div class="pkg-card" onclick="selectPkg(this,${p.amount},${p.harga},false)" ${vipStyle}>
+        ${popularBadge}${vipBadge}
+        <div class="pkg-name" ${nameStyle}>${p.name}</div>
+        <div class="pkg-amount">${p.display}</div>
+        <div class="pkg-price">${hargaStr}</div>
+        <div class="pkg-badge">${icon} ${cfg.unit.toLowerCase()}</div>
+      </div>`
+  }).join('')
+
+  // Tambah owner card kalau login
+  if (STATE.isOwner) {
+    html += `
+      <div class="pkg-card owner-only" onclick="selectPkg(this,999999,0,true)" style="border-color:var(--gold)">
+        <div class="pkg-popular" style="background:var(--gold);color:#000">OWNER</div>
+        <div class="pkg-name" style="color:var(--gold)">UNLIMITED</div>
+        <div class="pkg-amount">∞</div>
+        <div class="pkg-price" style="color:var(--gold)">Gratis Selamanya</div>
+        <div class="pkg-badge">bypass · no limit</div>
+      </div>`
+  }
+
+  grid.innerHTML = html
+}
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const STATE = {
+  isOwner: false,
+  selectedPkg: null,
+  selectedPay: null,
+  selectedSewaPkg: null,
+  selectedSewaPay: null,
+  injectHistory: [],
+  sewaList: [],
+  stats: { total: 0, today: 0, queue: 0 },
+  aiKey: localStorage.getItem('al_ai_key') || '',
+  aiProvider: localStorage.getItem('al_ai_provider') || 'claude',
+  countdown: null,
+  botInterval: null,
+  progressInterval: null,
+}
+
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'))
+  document.getElementById('page-' + id).classList.add('active')
+  event.target.classList.add('active')
+}
+
+// ═══════════════════════════════════════════
+// OWNER LOGIN
+// ═══════════════════════════════════════════
+const OWNER_PASS = 'alstudio2024' // ganti sesuai kebutuhan
+function ownerLogin() {
+  const p = document.getElementById('ownerPass').value
+  if (p === OWNER_PASS) {
+    STATE.isOwner = true
+    document.getElementById('ownerLockMsg').style.display = 'none'
+    document.getElementById('ownerLoginCard').style.display = 'none'
+    document.getElementById('ownerContent').style.display = 'block'
+    document.getElementById('ownerBadge').style.display = 'flex'
+    // Reveal semua elemen owner-only
+    document.querySelectorAll('.owner-only').forEach(el => el.style.display = 'block')
+    // Re-render pkg grid supaya card UNLIMITED muncul
+    renderPkgGrid(document.getElementById('platformSelect').value)
+    updateOwnerStats()
+  } else {
+    alert('❌ Password salah!')
+  }
+}
+
+// Pastikan owner-only tersembunyi saat init (defense in depth)
+function hideOwnerElements() {
+  document.querySelectorAll('.owner-only').forEach(el => el.style.display = 'none')
+}
+function updateOwnerStats() {
+  document.getElementById('ownerStatInject').textContent = STATE.stats.total
+  document.getElementById('ownerStatSewa').textContent = STATE.sewaList.length
+  document.getElementById('ownerStatRevenue').textContent = 'Rp' + (STATE.sewaList.reduce((a,b)=>a+(b.harga||0),0)).toLocaleString('id-ID')
+}
+
+// ═══════════════════════════════════════════
+// INJECT STEP 1 — PILIH PAKET
+// ═══════════════════════════════════════════
+function selectPkg(el, amount, harga, isFree) {
+  document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'))
+  el.classList.add('selected')
+  STATE.selectedPkg = { amount, harga, isFree }
+  document.getElementById('pkgSummary').style.display = 'block'
+  document.getElementById('pkgSummaryName').textContent = amount.toLocaleString() + ' Followers'
+  document.getElementById('pkgSummaryDetail').textContent =
+    isFree ? 'Gratis — Owner Privilege' : 'Harga: Rp' + harga.toLocaleString('id-ID')
+  // enable only if link also valid
+  const linkVal = document.getElementById('targetUsername').value.trim()
+  const plat = document.getElementById('platformSelect').value
+  const cfg = PLATFORM_CFG[plat]
+  const linkOk = cfg.patterns.some(p => p.test(linkVal))
+  document.getElementById('btnToStep2').disabled = !linkOk
+  if (STATE.selectedPkg) document.getElementById('danaAmount').textContent = 'Rp' + harga.toLocaleString('id-ID')
+}
+
+function toStep2() {
+  const linkVal = document.getElementById('targetUsername').value.trim()
+  const plat = document.getElementById('platformSelect').value
+  const cfg = PLATFORM_CFG[plat]
+  if (!linkVal) return alert('⚠️ Masukkan link profil dulu!')
+  if (!cfg.patterns.some(p => p.test(linkVal))) return alert('⚠️ Format link tidak valid!\n' + cfg.hint)
+  if (!STATE.selectedPkg) return alert('⚠️ Pilih paket dulu!')
+  document.getElementById('injectStep1').style.display = 'none'
+  document.getElementById('injectStep2').style.display = 'block'
+  setStepState(2)
+
+  // Owner: skip pembayaran langsung proses
+  if (STATE.isOwner) {
+    setTimeout(() => {
+      startInjectProcess()
+    }, 500)
+  }
+}
+function backToStep1() {
+  document.getElementById('injectStep2').style.display = 'none'
+  document.getElementById('injectStep1').style.display = 'block'
+  setStepState(1)
+  STATE.selectedPay = null
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'))
+  document.getElementById('payQris').style.display = 'none'
+  document.getElementById('payDana').style.display = 'none'
+  document.getElementById('btnConfirmPay').disabled = true
+}
+
+// ═══════════════════════════════════════════
+// INJECT STEP 2 — PEMBAYARAN
+// ═══════════════════════════════════════════
+function selectPay(el, method) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'))
+  el.classList.add('selected')
+  STATE.selectedPay = method
+  document.getElementById('payQris').style.display = method === 'qris' ? 'block' : 'none'
+  document.getElementById('payDana').style.display = method === 'dana' ? 'block' : 'none'
+  if (STATE.selectedPkg) document.getElementById('danaAmount').textContent = 'Rp' + STATE.selectedPkg.harga.toLocaleString('id-ID')
+  document.getElementById('btnConfirmPay').disabled = false
+}
+
+function copyDana() {
+  navigator.clipboard.writeText('081213340817').catch(()=>{})
+  const btn = event.target
+  btn.textContent = '✅ Tersalin!'
+  setTimeout(()=>{ btn.textContent = '📋 Salin Nomor' }, 2000)
+}
+
+function confirmPayment() {
+  if (!STATE.selectedPay) return alert('⚠️ Pilih metode bayar dulu!')
+  document.getElementById('injectStep2').style.display = 'none'
+  startInjectProcess()
+}
+
+// ═══════════════════════════════════════════
+// INJECT STEP 3 — PROSES
+// ═══════════════════════════════════════════
+function startInjectProcess() {
+  document.getElementById('injectStep3').style.display = 'block'
+  document.getElementById('injectStep2').style.display = 'none'
+  setStepState(3)
+
+  const rawLink = document.getElementById('targetUsername').value.trim()
+  const plat = document.getElementById('platformSelect').value
+  const target = PLATFORM_CFG[plat]?.extract(rawLink) || rawLink
+  const pkg = STATE.selectedPkg
+  const totalFollowers = pkg.amount
+  const totalMs = STATE.isOwner ? 15000 : 300000 // owner: 15 detik, user: 5 menit
+  const totalSecs = Math.floor(totalMs / 1000)
+
+  document.getElementById('injectedTarget').textContent = '/ ' + totalFollowers.toLocaleString()
+  document.getElementById('injectDoneCard').style.display = 'none'
+
+  // Build bot dots
+  const botsWrap = document.getElementById('botsVisual')
+  botsWrap.innerHTML = ''
+  const botCount = Math.min(50, Math.ceil(totalFollowers / 100))
+  for (let i = 0; i < botCount; i++) {
+    const d = document.createElement('div')
+    d.className = 'bot-dot'
+    d.id = 'dot-' + i
+    botsWrap.appendChild(d)
+  }
+
+  // Countdown
+  let secsLeft = totalSecs
+  const cdEl = document.getElementById('countdown')
+  const cdInterval = setInterval(() => {
+    secsLeft--
+    if (secsLeft <= 0) { clearInterval(cdInterval); cdEl.textContent = '00:00'; return; }
+    const m = String(Math.floor(secsLeft / 60)).padStart(2, '0')
+    const s = String(secsLeft % 60).padStart(2, '0')
+    cdEl.textContent = `${m}:${s}`
+  }, 1000)
+
+  // Progress + log
+  let injected = 0
+  const logEl = document.getElementById('injectLog')
+  const logLines = [
+    `[INIT] Target: ${target}`,
+    `[INIT] Platform: ${document.getElementById('platformSelect').value.toUpperCase()}`,
+    `[INIT] Paket: ${totalFollowers.toLocaleString()} followers`,
+    `[INIT] Worker bots: ${botCount}`,
+    STATE.isOwner ? '[OWNER] Bypass aktif — unlimited inject' : `[PAY] Metode: ${STATE.selectedPay?.toUpperCase() || 'AUTO'}`,
+    '[BOT] Spawning worker bots...',
+  ]
+  let logIdx = 0
+  const addLog = (text, cls='') => {
+    const time = new Date().toLocaleTimeString('id-ID')
+    const div = document.createElement('div')
+    div.className = 'log-line'
+    div.innerHTML = `<span class="log-time">[${time}]</span><span class="${cls}">${text}</span>`
+    logEl.appendChild(div)
+    logEl.scrollTop = logEl.scrollHeight
+  }
+
+  // Initial logs
+  logLines.forEach((l, i) => setTimeout(() => addLog(l, 'log-info'), i * 300))
+
+  // Activate dots + inject
+  let dotIdx = 0
+  const dotInterval = setInterval(() => {
+    if (dotIdx < botCount) {
+      document.getElementById('dot-' + dotIdx)?.classList.add('alive')
+      dotIdx++
+    }
+  }, totalMs / botCount)
+
+  const progressInterval = setInterval(() => {
+    const pct = Math.min(injected / totalFollowers * 100, 100)
+    document.getElementById('injectProgress').style.width = pct + '%'
+    document.getElementById('injectedCount').textContent = injected.toLocaleString() + ' injected'
+
+    const batch = Math.floor(totalFollowers / (totalSecs / (totalMs / 1000 / 10)))
+    injected = Math.min(injected + batch + Math.floor(Math.random() * batch * 0.3), totalFollowers)
+
+    if (Math.random() > 0.7) {
+      const msgs = [
+        `[BOT-${Math.floor(Math.random()*botCount)+1}] Injecting batch ${Math.floor(Math.random()*50+1)}...`,
+        `[NET] Koneksi stabil — latency ${Math.floor(Math.random()*30+5)}ms`,
+        `[STAT] ${injected.toLocaleString()} / ${totalFollowers.toLocaleString()} followers`,
+        `[BOT] Worker ${Math.floor(Math.random()*botCount)+1} aktif`,
+        `[RBX] Session valid — akun terdeteksi`,
+      ]
+      addLog(msgs[Math.floor(Math.random()*msgs.length)], 'log-ok')
+    }
+
+    if (injected >= totalFollowers) {
+      clearInterval(progressInterval)
+      clearInterval(dotInterval)
+      clearInterval(cdInterval)
+      document.getElementById('injectProgress').style.width = '100%'
+      document.getElementById('countdown').textContent = '00:00'
+      addLog('[DONE] ✅ Inject selesai! ' + totalFollowers.toLocaleString() + ' followers berhasil disuntik.', 'log-ok')
+      finishInject(target, totalFollowers)
+    }
+  }, totalMs / 60)
+}
+
+function finishInject(target, amount) {
+  STATE.stats.total += amount
+  STATE.stats.today += amount
+  document.getElementById('statTotal').textContent = STATE.stats.total.toLocaleString()
+  document.getElementById('statToday').textContent = STATE.stats.today.toLocaleString()
+  document.getElementById('injectDoneCard').style.display = 'block'
+  document.getElementById('injectDoneSummary').textContent =
+    `${amount.toLocaleString()} followers berhasil disuntik ke @${target}. Cek akun kamu sekarang!`
+
+  STATE.injectHistory.unshift({
+    target, amount,
+    platform: document.getElementById('platformSelect').value,
+    time: new Date().toLocaleString('id-ID'),
+    status: 'ok'
+  })
+  renderHistory()
+  if (STATE.isOwner) updateOwnerStats()
+}
+
+function renderHistory() {
+  const el = document.getElementById('historyList')
+  el.innerHTML = STATE.injectHistory.slice(0, 5).map(h => `
+    <div class="hist-row">
+      <div>
+        <div class="hist-name">@${h.target}</div>
+        <div class="hist-info">${h.platform.toUpperCase()} · ${h.time}</div>
+      </div>
+      <div>
+        <div style="text-align:right; font-size:0.82rem; font-weight:700; color:var(--accent)">+${h.amount.toLocaleString()}</div>
+        <div class="hist-status ok">✅ Selesai</div>
+      </div>
+    </div>
+  `).join('')
+
+  // Owner history
+  if (STATE.isOwner) {
+    document.getElementById('ownerHistory').innerHTML = STATE.injectHistory.map(h => `
+      <div class="hist-row">
+        <div>
+          <div class="hist-name">@${h.target}</div>
+          <div class="hist-info">${h.platform.toUpperCase()} · ${h.time}</div>
+        </div>
+        <div>
+          <div style="text-align:right; font-size:0.82rem; font-weight:700; color:var(--accent)">+${h.amount.toLocaleString()}</div>
+          <div class="hist-status ok">✅ Done</div>
+        </div>
+      </div>
+    `).join('') || '<div class="status-box info"><span>ℹ️</span><div>Belum ada riwayat.</div></div>'
     updateOwnerStats()
   }
-
-  buildPrices()
-  loadApiKey()
 }
 
-function hideDashboard() {
-  document.getElementById('page-landing').style.display = 'flex'
-  document.getElementById('page-dashboard').style.display = 'none'
-  document.getElementById('nav-login-btn').style.display = 'block'
-  document.getElementById('nav-user').style.display = 'none'
-  document.querySelectorAll('.owner-only').forEach(el => el.style.display = 'none')
-  switchTab('home')
-}
-
-function updateOwnerStats() {
-  const uptime = Math.floor((Date.now() - STATE.startTime) / 1000)
-  const h = Math.floor(uptime/3600), m = Math.floor((uptime%3600)/60), s = uptime%60
-  document.getElementById('stat-uptime').textContent = `${h}h ${m}m ${s}s`
-  document.getElementById('stat-access').textContent = new Date().toLocaleString('id-ID')
-  if(STATE.isOwner) setTimeout(updateOwnerStats, 1000)
-}
-
-// ===================== TAB SWITCH =====================
-function switchTab(name) {
-  document.querySelectorAll('.dash-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name))
-  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-'+name))
-}
-
-// ===================== SPOOF TOOLS =====================
-function rand(min, max) { return Math.floor(Math.random()*(max-min+1))+min }
-function randHex(len) { return [...Array(len)].map(()=>rand(0,15).toString(16)).join('').toUpperCase() }
-
-function spoofDeviceId() {
-  const fmt = document.getElementById('did-format').value
-  const n = Math.min(parseInt(document.getElementById('did-count').value)||1, 20)
-  const results = []
-  for(let i=0;i<n;i++) {
-    if(fmt==='uuid') {
-      results.push('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
-        const r=Math.random()*16|0
-        return (c==='x'?r:(r&0x3|0x8)).toString(16).toUpperCase()
-      }))
-    } else if(fmt==='android') {
-      results.push(randHex(16))
-    } else {
-      results.push(randHex(8)+'-'+randHex(4)+'-'+randHex(4)+'-'+randHex(4)+'-'+randHex(12))
-    }
+function setStepState(active) {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('step' + i)
+    el.classList.remove('active', 'done')
+    if (i < active) el.classList.add('done')
+    else if (i === active) el.classList.add('active')
   }
-  document.getElementById('did-out').textContent = results.join('\n')
-  toast('Device ID berhasil di-generate!','ok')
 }
 
-function luhn(n) {
-  const digits = String(n).split('').map(Number)
-  let sum = 0
-  digits.reverse().forEach((d,i)=>{
-    if(i%2===1){d*=2;if(d>9)d-=9}
-    sum+=d
-  })
-  return (10-(sum%10))%10
+// ═══════════════════════════════════════════
+// OWNER DIRECT INJECT
+// ═══════════════════════════════════════════
+function ownerInject() {
+  if (!STATE.isOwner) return alert('❌ Harus login owner dulu!')
+  const username = document.getElementById('ownerUsername').value.trim()
+  const amount = parseInt(document.getElementById('ownerAmount').value)
+  if (!username || !amount) return alert('⚠️ Isi username/link dan jumlah!')
+  STATE.selectedPkg = { amount, harga: 0, isFree: true }
+  // Set ke halaman inject, bypass semua step
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'))
+  document.getElementById('page-inject').classList.add('active')
+  document.querySelectorAll('.nav-tab')[0].classList.add('active')
+  document.getElementById('targetUsername').value = username
+  document.getElementById('platformSelect').value = 'roblox'
+  document.getElementById('injectStep1').style.display = 'none'
+  document.getElementById('injectStep2').style.display = 'none'
+  document.getElementById('injectStep3').style.display = 'block'
+  setStepState(3)
+  startInjectProcess()
 }
-function spoofImei() {
-  const prefix = document.getElementById('imei-brand').value || String(rand(10,99))
-  const n = Math.min(parseInt(document.getElementById('imei-count').value)||1, 10)
-  const results = []
-  for(let i=0;i<n;i++) {
-    let base = prefix + [...Array(13-prefix.length)].map(()=>rand(0,9)).join('')
-    const check = luhn(base)
-    results.push(base.slice(0,14) + check)
+
+// ═══════════════════════════════════════════
+// SEWA
+// ═══════════════════════════════════════════
+let selectedSewaPkg = null
+function sewaPkg(el, nama, harga) {
+  document.querySelectorAll('#page-sewa .pkg-card').forEach(c => c.classList.remove('selected'))
+  el.classList.add('selected')
+  selectedSewaPkg = { nama, harga }
+  const card = document.getElementById('sewaOrderCard')
+  const content = document.getElementById('sewaOrderContent')
+  card.style.display = 'block'
+
+  if (harga === 0 && STATE.isOwner) {
+    content.innerHTML = `
+      <div class="status-box success"><span>✅</span><div><b>Owner Privilege aktif!</b><br>Sewa lifetime gratis — langsung aktif tanpa bayar.</div></div>
+    `
+    document.getElementById('sewaPaySection').style.display = 'none'
+    // Auto-activate
+    activateSewa(true)
+  } else {
+    content.innerHTML = `
+      <div class="status-box info"><span>📦</span><div>Paket <b>${nama}</b> — <b>Rp${harga.toLocaleString('id-ID')}</b></div></div>
+    `
+    document.getElementById('sewaPaySection').style.display = 'block'
   }
-  document.getElementById('imei-out').textContent = results.join('\n')
-  toast('IMEI berhasil di-generate!','ok')
 }
 
-function spoofMac() {
-  const n = Math.min(parseInt(document.getElementById('mac-count').value)||1, 10)
-  const results = []
-  const type = document.getElementById('mac-type').value
-  for(let i=0;i<n;i++) {
-    const bytes = []
-    for(let j=0;j<6;j++) {
-      let b = rand(0, 255)
-      if(j===0) {
-        b = b & 0xFC // clear multicast + locally administered
-        if(type==='wifi') b = (b & 0xFE) | 0x02 // locally administered
-      }
-      bytes.push(b.toString(16).padStart(2,'0').toUpperCase())
-    }
-    results.push(bytes.join(':'))
+function selectSewaPay(el, method) {
+  document.querySelectorAll('#sewaPaySection .pay-method').forEach(m => m.classList.remove('selected'))
+  el.classList.add('selected')
+  STATE.selectedSewaPay = method
+  const detail = document.getElementById('sewaPayDetail')
+  if (method === 'qris') {
+    detail.innerHTML = `
+      <div class="qris-box">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect width='240' height='240' fill='%23fff'/%3E%3Ctext x='120' y='110' text-anchor='middle' font-size='13' fill='%23333' font-family='Arial'%3EAL STUDIO QRIS%3C/text%3E%3Ctext x='120' y='135' text-anchor='middle' font-size='10' fill='%23999' font-family='Arial'%3EID1026474760125A01%3C/text%3E%3C/svg%3E" alt="QRIS" style="width:100%">
+        <div class="qris-label">AL STUDIO · NMID: ID1026474760125A01</div>
+      </div>
+    `
+  } else {
+    detail.innerHTML = `
+      <div style="text-align:center; padding:16px; background:rgba(0,100,255,0.08); border-radius:10px; border:1px solid rgba(0,195,255,0.2);">
+        <div style="font-size:1.4rem; font-weight:900; letter-spacing:3px; color:var(--accent);">081213340817</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">a.n. AL STUDIO · DANA</div>
+        <div style="font-size:0.9rem; font-weight:700; color:var(--gold); margin-top:8px;">Nominal: Rp${selectedSewaPkg?.harga?.toLocaleString('id-ID') || '-'}</div>
+      </div>
+    `
   }
-  document.getElementById('mac-out').textContent = results.join('\n')
-  toast('MAC Address berhasil di-generate!','ok')
 }
 
-const IP_RANGES = {
-  id: [[103,16,0,0],[103,16,255,255],[114,4,0,0],[114,4,255,255]],
-  us: [[8,0,0,0],[8,255,255,255],[4,0,0,0],[4,255,255,255]],
-  sg: [[103,246,0,0],[103,246,255,255]],
-  jp: [[27,80,0,0],[27,80,255,255]],
-  random: [[1,0,0,0],[254,255,255,255]]
-}
-function spoofIp() {
-  const region = document.getElementById('ip-region').value
-  const n = Math.min(parseInt(document.getElementById('ip-count').value)||1, 20)
-  const range = IP_RANGES[region] || IP_RANGES.random
-  const results = []
-  for(let i=0;i<n;i++) {
-    if(range.length===2) {
-      results.push([
-        rand(range[0][0],range[1][0]),
-        rand(0,255),rand(0,255),rand(1,254)
-      ].join('.'))
-    } else {
-      const idx = rand(0,range.length/2-1)*2
-      results.push([
-        rand(range[idx][0],range[idx+1][0]),
-        rand(0,255),rand(0,255),rand(1,254)
-      ].join('.'))
-    }
+function activateSewa(free = false) {
+  if (!selectedSewaPkg) return
+  const item = {
+    nama: selectedSewaPkg.nama,
+    harga: free ? 0 : selectedSewaPkg.harga,
+    activated: new Date().toLocaleString('id-ID'),
+    free
   }
-  document.getElementById('ip-out').textContent = results.join('\n')
-  toast('IP Address berhasil di-generate!','ok')
+  STATE.sewaList.push(item)
+  document.getElementById('sewaActive').textContent = STATE.sewaList.length
+  document.getElementById('sewaTotal').textContent = STATE.sewaList.length
+
+  const list = document.getElementById('sewaList')
+  list.innerHTML = STATE.sewaList.map(s => `
+    <div class="hist-row">
+      <div>
+        <div class="hist-name">Paket ${s.nama}</div>
+        <div class="hist-info">${s.activated}</div>
+      </div>
+      <div>
+        <div style="text-align:right; font-size:0.82rem; color:var(--gold); font-weight:700">${s.free ? 'GRATIS' : 'Rp'+s.harga.toLocaleString('id-ID')}</div>
+        <div class="hist-status ok">✅ Aktif</div>
+      </div>
+    </div>
+  `).join('')
+
+  document.getElementById('sewaOrderCard').style.display = 'none'
+  document.getElementById('sewaOrderContent').innerHTML = `
+    <div class="status-box success"><span>✅</span><div><b>Sewa ${item.nama} berhasil diaktifkan!</b>${free ? ' (Owner Free)' : ''}</div></div>
+  `
+  document.getElementById('sewaOrderCard').style.display = 'block'
+  document.getElementById('sewaPaySection').style.display = 'none'
+  if (STATE.isOwner) updateOwnerStats()
 }
 
-function spoofSerial() {
-  const type = document.getElementById('sn-type').value
-  let sn = ''
-  if(type==='android') sn = randHex(8) + rand(1000,9999)
-  else if(type==='ios') sn = 'F' + randHex(2) + rand(100,999) + randHex(5)
-  else if(type==='pc') sn = rand(10000,99999) + '-' + rand(10000,99999) + '-' + rand(10000,99999)
-  else sn = rand(1000,9999) + '-' + randHex(4) + '-' + rand(1000,9999)
-  document.getElementById('sn-out').textContent = sn
-  toast('Serial Number berhasil di-generate!','ok')
+function ownerActivateSewa() {
+  if (!STATE.isOwner) return alert('❌ Harus login owner dulu!')
+  const target = document.getElementById('ownerSewaTarget').value.trim()
+  const dur = document.getElementById('ownerSewaDurasi').value
+  if (!target) return alert('⚠️ Isi target dulu!')
+  selectedSewaPkg = { nama: dur === '99' ? 'Lifetime' : dur + ' Bulan', harga: 0 }
+  activateSewa(true)
+  alert(`✅ Sewa ${selectedSewaPkg.nama} diaktifkan untuk ${target}`)
 }
 
-const MALE_NAMES = ['Budi','Andi','Reza','Dian','Fajar','Rizky','Arif','Hendra','Doni','Yusuf','Bagus','Ahmad']
-const FEMALE_NAMES = ['Sari','Dewi','Putri','Ayu','Rina','Nanda','Fitri','Maya','Lina','Dina','Rini','Wulan']
-const LAST_NAMES = ['Santoso','Wijaya','Purnama','Hidayat','Rahayu','Susanto','Kurniawan','Gunawan','Setiawan','Pratama']
-const CITIES = ['Jakarta','Bandung','Surabaya','Medan','Semarang','Makassar','Palembang','Yogyakarta','Tangerang','Bekasi']
-
-function spoofIdentity() {
-  const gender = document.getElementById('id-gender').value
-  const isMale = gender==='male' || (gender==='random' && Math.random()>0.5)
-  const names = isMale ? MALE_NAMES : FEMALE_NAMES
-  const fname = names[rand(0,names.length-1)]
-  const lname = LAST_NAMES[rand(0,LAST_NAMES.length-1)]
-  const city = CITIES[rand(0,CITIES.length-1)]
-  const year = rand(1985,2003)
-  const month = String(rand(1,12)).padStart(2,'0')
-  const day = String(rand(1,28)).padStart(2,'0')
-  const nik = String(rand(1000000000000000,9999999999999999))
-  const phone = '08' + rand(10,99) + rand(1000,9999) + rand(1000,9999)
-
-  document.getElementById('id-out').textContent =
-    `Nama   : ${fname} ${lname}\n` +
-    `Gender : ${isMale?'Laki-laki':'Perempuan'}\n` +
-    `TTL    : ${city}, ${day}/${month}/${year}\n` +
-    `NIK    : ${nik}\n` +
-    `No. HP : ${phone}\n` +
-    `Kota   : ${city}`
-  toast('Identitas berhasil di-generate!','ok')
-}
-
-function copyOut(id) {
-  const text = document.getElementById(id).textContent
-  if(!text || text.includes('Klik Generate')) { toast('Tidak ada data untuk di-copy!','err'); return }
-  copyText(text, 'Berhasil di-copy!')
-}
-function copyText(text, msg) {
-  navigator.clipboard.writeText(text).then(()=>toast(msg||'Copied!','ok')).catch(()=>{
-    const ta = document.createElement('textarea')
-    ta.value = text; document.body.appendChild(ta)
-    ta.select(); document.execCommand('copy'); document.body.removeChild(ta)
-    toast(msg||'Copied!','ok')
-  })
-}
-
-// ===================== AI CHAT =====================
-function loadApiKey() {
-  try {
-    const k = localStorage.getItem('als_api_key') || ''
-    if(k) {
-      STATE.API_KEY = k
-      document.getElementById('api-setup-box').style.display = 'none'
-    }
-  } catch(e) {}
-}
-function saveApiKey() {
-  const k = document.getElementById('api-key-input').value.trim()
-  if(!k.startsWith('sk-ant-')) { toast('API Key tidak valid! Harus diawali sk-ant-','err'); return }
-  STATE.API_KEY = k
-  try { localStorage.setItem('als_api_key', k) } catch(e) {}
-  document.getElementById('api-setup-box').style.display = 'none'
-  toast('API Key tersimpan!','ok')
-}
-
-function chatEnter(e) {
-  if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat() }
-}
-function autoResize(el) {
-  el.style.height = 'auto'
-  el.style.height = Math.min(el.scrollHeight, 120) + 'px'
+// ═══════════════════════════════════════════
+// AI CHAT
+// ═══════════════════════════════════════════
+function saveAiConfig() {
+  STATE.aiKey = document.getElementById('aiApiKey').value.trim()
+  STATE.aiProvider = document.getElementById('aiProvider').value
+  localStorage.setItem('al_ai_key', STATE.aiKey)
+  localStorage.setItem('al_ai_provider', STATE.aiProvider)
+  alert('✅ Config AI tersimpan!')
 }
 
 async function sendChat() {
-  if(STATE.chatLock) return
-  const input = document.getElementById('chat-input')
-  const msg = input.value.trim()
-  if(!msg) return
-  if(!STATE.API_KEY) { toast('Masukkan API Key Anthropic dulu!','err'); return }
+  const input = document.getElementById('chatInput')
+  const text = input.value.trim()
+  if (!text) return
+  input.value = ''
 
-  input.value = ''; input.style.height = 'auto'
-  appendMsg('user', msg)
-  STATE.chatHistory.push({ role:'user', content: msg })
-  STATE.chatLock = true
-  document.getElementById('chat-send-btn').disabled = true
-  const typingEl = appendTyping()
+  const chatBox = document.getElementById('chatBox')
+  const addMsg = (content, role) => {
+    const div = document.createElement('div')
+    div.className = 'chat-msg ' + role
+    div.textContent = content
+    chatBox.appendChild(div)
+    chatBox.scrollTop = chatBox.scrollHeight
+    return div
+  }
+
+  addMsg(text, 'user')
+  const typingDiv = addMsg('...', 'ai')
+  document.getElementById('chatSendBtn').disabled = true
+  document.getElementById('chatSendIcon').innerHTML = '<span class="spinner"></span>'
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': STATE.API_KEY,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-calls': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5',
-        max_tokens: 1000,
-        system: STATE.API_SYS,
-        messages: STATE.chatHistory.slice(-10)
+    if (!STATE.aiKey) {
+      typingDiv.textContent = '⚠️ API Key belum diset! Buka tab AI → Konfigurasi AI → isi API Key dulu.'
+      return
+    }
+
+    let reply = ''
+    const provider = STATE.aiProvider
+
+    if (provider === 'claude') {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': STATE.aiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: 'Kamu adalah AL STUDIO AI, asisten teknis untuk bot WhatsApp AL STUDIO. Jawab dalam bahasa Indonesia, singkat dan teknis.',
+          messages: [{ role: 'user', content: text }]
+        })
       })
-    })
-    const data = await res.json()
-    const reply = data.content?.map(c=>c.text||'').join('') || 'Maaf, gagal mendapat respons.'
-    STATE.chatHistory.push({ role:'assistant', content: reply })
-    typingEl.remove()
-    appendMsg('ai', reply)
-  } catch(e) {
-    typingEl.remove()
-    appendMsg('ai', '⚠️ Koneksi error. Cek API Key dan internet.')
+      const data = await res.json()
+      reply = data.content?.[0]?.text || 'Error: ' + JSON.stringify(data.error)
+
+    } else if (provider === 'openai') {
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + STATE.aiKey },
+        body: JSON.stringify({
+          model: 'gpt-4o',
+          messages: [
+            { role: 'system', content: 'Kamu adalah AL STUDIO AI, asisten teknis. Jawab bahasa Indonesia.' },
+            { role: 'user', content: text }
+          ]
+        })
+      })
+      const data = await res.json()
+      reply = data.choices?.[0]?.message?.content || 'Error'
+
+    } else if (provider === 'gemini') {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${STATE.aiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text }] }] })
+      })
+      const data = await res.json()
+      reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Error'
+    }
+
+    typingDiv.textContent = reply
+
+  } catch (e) {
+    typingDiv.textContent = '❌ Error: ' + e.message
+  } finally {
+    document.getElementById('chatSendBtn').disabled = false
+    document.getElementById('chatSendIcon').textContent = '➤'
   }
-  STATE.chatLock = false
-  document.getElementById('chat-send-btn').disabled = false
 }
 
-function appendMsg(role, text) {
-  const c = document.getElementById('chat-msgs')
-  const isUser = role === 'user'
-  const el = document.createElement('div')
-  el.className = 'msg' + (isUser?' user':'')
-  el.innerHTML = `<div class="msg-avatar">${isUser?'😊':'🤖'}</div><div class="msg-bubble">${escHtml(text)}</div>`
-  c.appendChild(el)
-  c.scrollTop = c.scrollHeight
-  return el
-}
-function appendTyping() {
-  const c = document.getElementById('chat-msgs')
-  const el = document.createElement('div')
-  el.className = 'msg'
-  el.innerHTML = `<div class="msg-avatar">🤖</div><div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`
-  c.appendChild(el)
-  c.scrollTop = c.scrollHeight
-  return el
-}
-function escHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')
-}
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+document.getElementById('aiApiKey').value = STATE.aiKey
+document.getElementById('aiProvider').value = STATE.aiProvider
+// set default hint
+onPlatformChange()
+// Sembunyikan semua elemen owner saat pertama load
+hideOwnerElements()
 
-// ===================== PRICING =====================
-const PRICES = [
-  { icon:'🎵', service:'FOLLOWERS TIKTOK',
-    items:[['100 Followers','Rp5.000'],['200 Followers','Rp10.000'],['500 Followers','Rp20.000'],['1000 Followers','Rp40.000']],
-    note:'Pastikan akun tidak privat' },
-  { icon:'❤️', service:'LIKE TIKTOK',
-    items:[['100 Like','Rp1.000'],['200 Like','Rp2.000'],['500 Like','Rp5.000'],['1000 Like','Rp10.000']],
-    note:'Target video, bukan foto' },
-  { icon:'👁️', service:'VIEWERS TIKTOK',
-    items:[['1K Viewers','Rp1.000'],['5K Viewers','Rp5.000'],['10K Viewers','Rp9.000'],['20K Viewers','Rp15.000']],
-    note:'' },
-  { icon:'📸', service:'FOLLOWERS INSTAGRAM',
-    items:[['100 Followers','Rp3.000'],['200 Followers','Rp5.000'],['500 Followers','Rp20.000'],['1000 Followers','Rp25.000']],
-    note:'Akun tidak boleh privat' },
-  { icon:'💜', service:'LIKE INSTAGRAM',
-    items:[['100 Like','Rp1.000'],['200 Like','Rp2.000'],['500 Like','Rp5.000'],['1000 Like','Rp10.000']],
-    note:'Target video/reels' },
-  { icon:'💬', service:'PENGIKUT SALURAN WA',
-    items:[['20 Pengikut','Rp100'],['50 Pengikut','Rp250'],['100 Pengikut','Rp400'],['500 Pengikut','Rp3.000'],['1000 Pengikut','Rp5.000']],
-    note:'Hubungi admin untuk lebih' }
-]
-
-let pricesBuilt = false
-function buildPrices() {
-  if(pricesBuilt) return
-  const grid = document.getElementById('price-grid')
-  PRICES.forEach(p => {
-    const el = document.createElement('div')
-    el.className = 'price-card'
-    el.innerHTML = `
-      <div class="price-card-header"><div class="price-icon">${p.icon}</div><div class="price-service">${p.service}</div></div>
-      <div class="price-items">${p.items.map(i=>`<div class="price-row"><span class="price-qty">${i[0]}</span><span class="price-val">${i[1]}</span></div>`).join('')}</div>
-      <div class="price-footer">${p.note||'&nbsp;'}</div>`
-    grid.appendChild(el)
-  })
-  pricesBuilt = true
+// Restore dummy stats
+STATE.stats = {
+  total: parseInt(localStorage.getItem('al_total') || '0'),
+  today: 0,
+  queue: 0
 }
-
-// ===================== TOAST =====================
-function toast(msg, type='') {
-  const el = document.getElementById('toast')
-  el.textContent = msg
-  el.className = 'toast show ' + (type||'')
-  setTimeout(() => el.className = 'toast', 2800)
-}
-
-// ===================== SCROLL =====================
-function scrollToContact() {
-  document.getElementById('contact-section').scrollIntoView({ behavior:'smooth', block:'center' })
-}
-
-// ===================== INIT =====================
-window.addEventListener('load', () => {
-  // Show landing page immediately
-  document.getElementById('page-landing').style.display = 'flex'
-  document.getElementById('page-dashboard').style.display = 'none'
-})
+document.getElementById('statTotal').textContent = STATE.stats.total.toLocaleString()
 </script>
 </body>
 </html>
